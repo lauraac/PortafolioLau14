@@ -27,6 +27,23 @@ const mapped=new Map();
 const document={documentElement:{lang:'es'},querySelector(selector){if(selector.includes('data-active-certificate'))return null;if(!mapped.has(selector))mapped.set(selector,element());return mapped.get(selector);},
   querySelectorAll(selector){if(selector==='[data-i18n]')return nodes.filter(n=>n.dataset.i18n); const match=selector.match(/^\[([^\]]+)\]$/);return match?nodes.filter(n=>n.attributes[match[1]]):[];},getElementById(){return null;},addEventListener(){}};
 const context={document,Date,window:{matchMedia(){return {matches:false,addEventListener(){}};}}};vm.createContext(context);vm.runInContext(js,context);
+assert.equal(document.documentElement.lang,'es');
+for(const node of nodes)if(node.dataset.i18n)assert.equal(node.textContent,t.es[node.dataset.i18n],`initial Spanish: ${node.dataset.i18n}`);
+for(const [key,value] of Object.entries({
+  pageTitle:'LAC | Ingeniera de software sénior',
+  heroTitle:'Ingeniera de software sénior',
+  engSoftwareTitle:'Ingeniería de software',
+  engTroubleTitle:'Diagnóstico y análisis de causa raíz',
+  casesTitle:'Casos prácticos de ingeniería',
+  techLanguages:'Lenguajes de programación',
+  techMobile:'Ingeniería móvil',
+  techArchitecture:'Arquitectura de software',
+  techBackend:'Servicios e integraciones',
+  techData:'Bases de datos y persistencia',
+  techQuality:'Calidad y diagnóstico de problemas',
+  techRelease:'Compilación y gestión de versiones',
+  techAI:'Inteligencia artificial y automatización',
+}))assert.equal(t.es[key],value,`Spanish title: ${key}`);
 for(const lang of ['es','en','es']){
   vm.runInContext(`setLanguage('${lang}')`,context);
   assert.equal(document.documentElement.lang,lang);assert.equal(document.title,t[lang].pageTitle);
@@ -43,9 +60,20 @@ for (const name of ['name','email','message']) assert.ok(html.includes('name="' 
 assert.ok(html.includes('name="_captcha" value="false"'));
 assert.ok(html.includes('name="_honey"'));
 assert.ok(html.includes('id="form-status"'));
+assert.ok(html.includes('href="assets/archivos/CV_ES_Laura.pdf"'));
+assert.ok(html.includes('href="assets/archivos/CV_EU_Laura.pdf"'));
+assert.ok(fs.existsSync('assets/archivos/CV_ES_Laura.pdf'));
+assert.ok(fs.existsSync('assets/archivos/CV_EU_Laura.pdf'));
+assert.ok(html.includes('data-i18n="servifacilAreas"'));
+for (const key of ['servifacilArea1','servifacilArea2','servifacilArea3','servifacilArea4','servifacilArea5','servifacilArea6','servifacilArea7','servifacilArea8','servifacilArea9']) {
+  assert.ok(html.includes(`data-i18n="${key}"`), `Servifácil responsibility in HTML: ${key}`);
+}
+assert.ok(t.es.servifacilText.includes('Android e iOS'));
+assert.ok(t.es.servifacilArea2.includes('React Native'));
+assert.ok(t.es.servifacilArea5.includes('Apple App Store'));
+assert.ok(t.es.servifacilArea6.includes('Xcode y Android Studio'));
 assert.ok(!js.includes('FORM_ENDPOINT'));
 assert.equal((html.match(/class="value-card"/g)||[]).length,4);
 assert.equal((html.match(/class="cert"/g)||[]).length,14);
 assert.equal((html.match(/\bdownload\b/g)||[]).length,0);
-assert.ok(html.includes('cvPendingText'));
-console.log('PASS: initialization; ES/EN/ES text, alt, aria-label, metadata, document title; AJAX form action and fields, email/phone links; dictionary parity and no duplicates; Mexico image; preserved certificates and cards; CV links intentionally pending.');
+console.log('PASS: Spanish initial language; translated headings; ES/EN/ES text, alt, aria-label, metadata, document title; AJAX form action and fields, email/phone links; working Spanish and English CV links; dictionary parity and no duplicates; Mexico image; preserved certificates and cards.');
