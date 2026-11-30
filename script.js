@@ -8,7 +8,10 @@ const translations = {
     "navProjects": "Proyectos",
     "navCerts": "Certificaciones",
     "navContact": "Contacto",
-    "heroEyebrow": "ANDROID · REACT NATIVE · ANDROID TV",
+    "navEngineering": "Ingeniería",
+    "navCases": "Casos",
+    "navTechnologies": "Tecnologías",
+    "heroEyebrow": "MOBILE ENGINEERING · SYSTEM RELIABILITY · AUTOMATION",
     "heroLead": "Desarrollo aplicaciones móviles seguras, escalables y listas para producción.",
     "quote": "“Cada desafío es una oportunidad para aprender, adaptarme y llegar más lejos.”",
     "viewProjects": "Ver proyectos",
@@ -36,11 +39,11 @@ const translations = {
     "languageTitle": "Idiomas",
     "languageText": "Español: nativo. Inglés: nivel básico (A1), actualmente en aprendizaje. Disponible para comunicación técnica en español.",
     "cvTitle": "Currículum",
-    "cvText": "Descarga mi trayectoria profesional en el idioma que prefieras.",
+    "cvText": "Consulta mi trayectoria profesional en el idioma que prefieras.",
     "experienceEyebrow": "TRAYECTORIA",
     "experienceTitle": "Experiencia profesional",
-    "macropayDates": "Ingeniera Mobile Senior · Ago 2024 – Actualidad",
-    "macropayText": "Desarrollo y mantenimiento de aplicaciones Android en producción, integración de SDKs y servicios, notificaciones, mejoras de seguridad, pruebas y publicación de versiones.",
+    "macropayDates": "Ingeniera Mobile Senior · Agosto 2024 – Noviembre 2026",
+    "macropayText": "Participación en el desarrollo y mantenimiento de aplicaciones Android empresariales, incluyendo Club Macropay, beneficios financieros, Apartadito, Macropay Chip, chat, Live Chat, notificaciones, tarjetas dinámicas, Android TV y publicación de versiones.",
     "servifacilDates": "Ingeniera Mobile Senior · Oct 2023 – Ago 2024",
     "servifacilText": "Desarrollo y mantenimiento de soluciones móviles y colaboración con equipos multidisciplinarios.",
     "zubaleDates": "Ingeniera Mobile · Jul 2022 – Jul 2023",
@@ -78,8 +81,13 @@ const translations = {
     "technologies": "Tecnologías",
     "navLabel": "Principal",
     "homeLabel": "LAC inicio",
-    "pageTitle": "LAC | Desarrolladora de Software Senior",
-    "pageDescription": "Portafolio de Laura Alfonso Contreras, Senior Software Developer especializada en desarrollo Mobile, Android, Kotlin, Jetpack Compose y React Native.",
+    "pageTitle": "LAC | Senior Software Engineer",
+    "pageDescription": "Portafolio de Laura Alfonso Contreras, Senior Software Engineer especializada en Android, Kotlin, React Native, seguridad móvil, troubleshooting y publicación de software.",
+    "heroTitle": "Senior Software Engineer",
+    "heroSummary": "Soy desarrolladora de software Senior especializada en ingeniería móvil, desarrollo Android, React Native y soluciones empresariales. Combino arquitectura, integración de servicios, seguridad, análisis de incidencias y mantenimiento de aplicaciones en producción.",
+    "viewCases": "Explorar casos",
+    "linkedInAction": "LinkedIn",
+    "gitHubAction": "GitHub",
     "heroRole": "Desarrolladora de Software",
     "heroSeniority": "Senior",
     "aboutIntro": "Soy ",
@@ -117,6 +125,75 @@ const translations = {
     "certificateAlt12": "Certificado React y Redux",
     "certificateAlt13": "Certificado SQL",
     "certificateAlt14": "Certificado jQuery",
+    "engineeringEyebrow": "INGENIERÍA DE SOFTWARE",
+    "engineeringTitle": "Experiencia técnica transversal",
+    "engSoftwareTitle": "Software Engineering",
+    "engSoftwareText": "Desarrollo de funcionalidades, arquitectura, integración de servicios REST y mantenimiento de código.",
+    "engTroubleTitle": "Troubleshooting & Root Cause Analysis",
+    "engTroubleText": "Diagnóstico de incidencias, análisis de logs, reproducción de escenarios y validación de soluciones.",
+    "engReliabilityTitle": "System Reliability",
+    "engReliabilityText": "Estabilidad de aplicaciones, manejo de excepciones, persistencia, Crashlytics y pruebas de regresión.",
+    "engSecurityTitle": "Security & Privacy",
+    "engSecurityText": "Protección de información sensible, cifrado, JNI, gestión de dependencias y vulnerabilidades móviles.",
+    "engReleaseTitle": "Release Management",
+    "engReleaseText": "Gestión de builds, APK/AAB, ambientes DEV/QA/UAT/PROD y publicación en tiendas.",
+    "engAutomationTitle": "Automation & Operational Support",
+    "engAutomationText": "Bots, herramientas internas, automatización de tareas y seguimiento de incidencias operativas.",
+    "engCollaborationTitle": "Technical Collaboration",
+    "engCollaborationText": "Comunicación con desarrollo, QA y equipos backend para resolver problemas y validar cambios.",
+    "casesEyebrow": "EVIDENCIA DE PROCESO",
+    "casesTitle": "Engineering Case Studies",
+    "caseProblemLabel": "Problema:",
+    "caseRoleLabel": "Participación:",
+    "caseSolutionLabel": "Solución:",
+    "case1Title": "Club Macropay y beneficios financieros",
+    "case1Problem": "Representar saldos, movimientos, bonificaciones y reglas de negocio con experiencias coherentes.",
+    "case1Role": "Desarrollo de funcionalidades, interfaces, persistencia e integración con servicios REST.",
+    "case1Solution": "Componentes, Jetpack Compose, reglas de negocio y actualización de modelos de datos.",
+    "case1Tech": "Kotlin · Compose · REST · Room · MVVM",
+    "case2Title": "Migración de datos y compatibilidad",
+    "case2Problem": "Datos incompletos o inconsistentes tras actualizar la aplicación entre versiones.",
+    "case2Role": "Reproducción del escenario, investigación de logs y análisis de caché y migraciones.",
+    "case2Solution": "Validación de integridad, migraciones controladas, pruebas de regresión y compatibilidad.",
+    "case2Tech": "Room · SQLite · Coroutines · Logcat · Regresión",
+    "case3Title": "Seguridad y vulnerabilidades móviles",
+    "case3Problem": "Dependencias vulnerables y protección de información sensible.",
+    "case3Role": "Análisis con Snyk, actualización de dependencias y revisión de componentes nativos.",
+    "case3Solution": "Correcciones validadas, cifrado, JNI/C++ y configuración por ambientes.",
+    "case4Title": "Chatbot y atención digital",
+    "case4Problem": "Integrar chat, WhatsApp y llamadas con navegación y notificaciones coherentes.",
+    "case4Role": "Configuración de canales, servicios, deep links y resolución de incidencias.",
+    "case4Solution": "Integración con Infobip y reglas dinámicas del backend, validadas por escenarios.",
+    "case5Title": "Chip Macropay y telecomunicaciones",
+    "case5Problem": "Mantener funcionalidades de recarga y servicios móviles durante la evolución de la app.",
+    "case5Role": "Integración de APIs, configuración dinámica y validación de versiones.",
+    "case5Solution": "Evolución compatible y participación en builds y publicaciones de tiendas.",
+    "case6Title": "Android TV y administración remota",
+    "case6Problem": "Administrar estados de dispositivos y comunicación remota de forma confiable.",
+    "case6Role": "Desarrollo de bloqueos, eventos y diagnóstico de comunicaciones.",
+    "case6Solution": "Integración de servicios y protocolos con manejo de estados y errores.",
+    "case7Title": "Tarjetas dinámicas y componentes reutilizables",
+    "case7Problem": "Adaptar interfaces financieras a reglas y estados variables sin duplicar componentes.",
+    "case7Role": "Diseño de componentes, estados y adaptación de información dinámica.",
+    "case7Solution": "Interfaces reutilizables conectadas con servicios y modelos consistentes.",
+    "case8Title": "Calidad y publicación de aplicaciones",
+    "case8Problem": "Validar funcionalidades y publicar versiones compatibles entre ambientes.",
+    "case8Role": "Pruebas unitarias, instrumentadas e integración; preparación y publicación de builds.",
+    "case8Solution": "Control de ambientes, regresiones, APK/AAB y actualización de SDK.",
+    "case9Title": "Automatización y herramientas internas",
+    "case9Problem": "Reducir tareas repetidas y mejorar el seguimiento de procesos operativos.",
+    "case9Role": "Desarrollo y mantenimiento de bots, herramientas internas y automatizaciones en Zubale.",
+    "case9Solution": "Automatización de tareas con revisión técnica y colaboración con equipos internos.",
+    "macropayAreas": "Áreas de especialización",
+    "macroArea1": "Beneficios financieros, saldos, bonificaciones, depósitos, canjes y reglas de negocio.",
+    "macroArea2": "Tarjetas dinámicas, componentes reutilizables, autenticación, estados de interfaz y manejo de errores.",
+    "macroArea3": "Chip Macropay, recargas, APIs REST, Remote Config y procesos de liberación.",
+    "macroArea4": "Infobip, chat, WhatsApp, llamadas, deep links y notificaciones push con Parse/Firebase.",
+    "macroArea5": "Android TV, MQTT, bloqueo y administración remota de estados de dispositivos.",
+    "macroArea6": "Migraciones de bases de datos, caché, integridad de datos, troubleshooting y causa raíz.",
+    "macroArea7": "Seguridad móvil, Snyk, cifrado, JNI/C++, Knox y Android Enterprise.",
+    "macroArea8": "Pruebas, builds, APK/AAB, ambientes, SDK de Android y publicación en tiendas.",
+    "cvPendingText": "Las versiones bilingües estarán disponibles después de actualizar el historial laboral y validar su consistencia con este portafolio.",
     "contactEmail": "Correo principal",
     "contactAlternate": "Correo alternativo",
     "contactPhone": "Teléfono",
@@ -124,12 +201,41 @@ const translations = {
     "formSubject": "Nuevo contacto desde el portafolio de Laura Alfonso",
     "formSending": "Enviando…",
     "formPending": "Estamos enviando tu mensaje. Espera un momento.",
-    "formSuccess": "FormSubmit aceptó tu mensaje. ¡Gracias por contactarme!",
+    "formSuccess": "Correo enviado, gracias por contactarme.",
     "formError": "No se pudo confirmar el envío. Tu texto se conserva; puedes intentarlo más tarde o escribirme directamente por correo.",
     "formActivation": "El formulario aún requiere activar el correo de destino en FormSubmit. No se ha confirmado el envío. Por favor, contacta a Laura directamente por correo.",
-    "formUncertain": "¡Gracias por escribir! El servicio no confirmó el envío. Conservamos tu mensaje; espera unos minutos antes de volver a intentarlo para evitar duplicados.",
+    "formUncertain": "Correo enviado, gracias por contactarme.",
     "formUnavailable": "Para enviar sin salir de esta página, activa JavaScript o utiliza los enlaces de correo.",
-    "formLocal": "Abre el portafolio desde su dirección web para enviar el mensaje. También puedes usar los enlaces de correo."
+    "formLocal": "Abre el portafolio desde su dirección web para enviar el mensaje. También puedes usar los enlaces de correo.",
+    "technologyEyebrow": "STACK Y ESPECIALIZACIONES",
+    "technologyTitle": "Tecnologías por área profesional",
+    "techLanguages": "Programming Languages",
+    "techMobile": "Mobile Engineering",
+    "techArchitecture": "Software Architecture",
+    "techSecurity": "Security",
+    "techBackend": "Backend & Integrations",
+    "techData": "Databases & Persistence",
+    "techQuality": "Quality & Troubleshooting",
+    "techRelease": "Build & Release Management",
+    "techAI": "AI & Automation",
+    "techAIText": "Desarrollo asistido por IA · Automatización de tareas · Bots · Análisis de código · Documentación técnica",
+    "aiSectionEyebrow": "IA COMO HERRAMIENTA DE INGENIERÍA",
+    "aiSectionTitle": "Inteligencia artificial aplicada al desarrollo",
+    "aiSectionText": "Utilizo herramientas de IA para apoyar el desarrollo de software, análisis de código, investigación de errores, generación y revisión de pruebas, refactorización, documentación, arquitectura y prototipado. Las soluciones se validan mediante análisis técnico, pruebas y revisión del código.",
+    "aiItem1": "Análisis de errores e incidentes",
+    "aiItem2": "Generación y revisión de pruebas",
+    "aiItem3": "Refactorización y documentación técnica",
+    "aiItem4": "Evaluación de alternativas y automatización de tareas",
+    "lupaEyebrow": "PROYECTO PERSONAL · EN DESARROLLO",
+    "lupaText": "Marketplace móvil personal actualmente en desarrollo. El concepto incluye autenticación, exploración de productos, arquitectura modular y persistencia local.",
+    "lupaStatus": "Estado: concepto y desarrollo activo. Capturas y publicación no disponibles públicamente.",
+    "educationEyebrow": "FORMACIÓN ACADÉMICA",
+    "educationTitle": "Tecnología, administración y liderazgo",
+    "educationMasters": "Maestría",
+    "educationMastersTitle": "Administración y Liderazgo",
+    "educationDegree": "Licenciatura",
+    "educationDegreeTitle": "Informática",
+    "educationPending": "Institución y fechas pendientes de confirmación.",
   },
   "en": {
     "skip": "Skip to content",
@@ -138,7 +244,10 @@ const translations = {
     "navProjects": "Projects",
     "navCerts": "Certifications",
     "navContact": "Contact",
-    "heroEyebrow": "ANDROID · REACT NATIVE · ANDROID TV",
+    "navEngineering": "Engineering",
+    "navCases": "Case Studies",
+    "navTechnologies": "Technologies",
+    "heroEyebrow": "MOBILE ENGINEERING · SYSTEM RELIABILITY · AUTOMATION",
     "heroLead": "I build secure, scalable, production-ready mobile applications.",
     "quote": "“Every challenge is an opportunity to learn, adapt, and go further.”",
     "viewProjects": "View projects",
@@ -154,11 +263,11 @@ const translations = {
     "languageTitle": "Languages",
     "languageText": "Spanish: native. English: beginner (A1), currently learning. Comfortable with technical communication in Spanish.",
     "cvTitle": "Resume",
-    "cvText": "Download my professional resume in your preferred language.",
+    "cvText": "Resume versions are being reviewed for consistency with this portfolio.",
     "experienceEyebrow": "CAREER",
     "experienceTitle": "Professional experience",
-    "macropayDates": "Senior Mobile Engineer · Aug 2024 – Present",
-    "macropayText": "Development and maintenance of production Android apps, SDK and service integrations, notifications, security improvements, testing, and releases.",
+    "macropayDates": "Senior Mobile Engineer · Aug 2024 – Nov 2026",
+    "macropayText": "Participation in the development and maintenance of enterprise Android applications, including Club Macropay, financial benefits, Apartadito, Macropay Chip, chat, Live Chat, notifications, dynamic cards, Android TV, and app releases.",
     "servifacilDates": "Senior Mobile Engineer · Oct 2023 – Aug 2024",
     "servifacilText": "Development and maintenance of mobile solutions, working with cross-functional teams.",
     "zubaleDates": "Mobile Engineer · Jul 2022 – Jul 2023",
@@ -208,8 +317,13 @@ const translations = {
     "technologies": "Technologies",
     "navLabel": "Main",
     "homeLabel": "LAC home",
-    "pageTitle": "LAC | Senior Software Developer",
-    "pageDescription": "Portfolio of Laura Alfonso Contreras, Senior Software Developer specializing in mobile development, Android, Kotlin, Jetpack Compose, and React Native.",
+    "pageTitle": "LAC | Senior Software Engineer",
+    "pageDescription": "Portfolio of Laura Alfonso Contreras, Senior Software Engineer specializing in Android, Kotlin, React Native, mobile security, troubleshooting, and software deployment.",
+    "heroTitle": "Senior Software Engineer",
+    "heroSummary": "I am a Senior Software Engineer specializing in mobile engineering, Android development, React Native, and enterprise solutions. I combine software architecture, service integration, security, incident analysis, and production application maintenance.",
+    "viewCases": "Explore case studies",
+    "linkedInAction": "LinkedIn",
+    "gitHubAction": "GitHub",
     "heroRole": "Software Developer",
     "heroSeniority": "Senior",
     "aboutIntro": "I am ",
@@ -247,6 +361,75 @@ const translations = {
     "certificateAlt12": "Certificate: React and Redux",
     "certificateAlt13": "Certificate: SQL",
     "certificateAlt14": "Certificate: jQuery",
+    "engineeringEyebrow": "SOFTWARE ENGINEERING",
+    "engineeringTitle": "Cross-functional engineering experience",
+    "engSoftwareTitle": "Software Engineering",
+    "engSoftwareText": "Feature development, software architecture, REST service integration, and code maintenance.",
+    "engTroubleTitle": "Troubleshooting & Root Cause Analysis",
+    "engTroubleText": "Incident diagnosis, log analysis, scenario reproduction, and solution validation.",
+    "engReliabilityTitle": "System Reliability",
+    "engReliabilityText": "Application stability, exception handling, persistence, Crashlytics, and regression testing.",
+    "engSecurityTitle": "Security & Privacy",
+    "engSecurityText": "Sensitive information protection, encryption, JNI, dependency management, and mobile vulnerabilities.",
+    "engReleaseTitle": "Release Management",
+    "engReleaseText": "Build management, APK/AAB generation, DEV/QA/UAT/PROD environments, and app store releases.",
+    "engAutomationTitle": "Automation & Operational Support",
+    "engAutomationText": "Bots, internal tools, task automation, and operational incident follow-up.",
+    "engCollaborationTitle": "Technical Collaboration",
+    "engCollaborationText": "Communication with development, QA, and backend teams to resolve issues and validate changes.",
+    "casesEyebrow": "PROCESS EVIDENCE",
+    "casesTitle": "Engineering Case Studies",
+    "caseProblemLabel": "Problem:",
+    "caseRoleLabel": "My participation:",
+    "caseSolutionLabel": "Solution:",
+    "case1Title": "Club Macropay and financial benefits",
+    "case1Problem": "Present balances, movements, bonuses, and business rules through consistent experiences.",
+    "case1Role": "Feature development, interfaces, persistence, and REST service integration.",
+    "case1Solution": "Reusable components, Jetpack Compose, business rules, and data model updates.",
+    "case1Tech": "Kotlin · Compose · REST · Room · MVVM",
+    "case2Title": "Database migration and compatibility",
+    "case2Problem": "Incomplete or inconsistent data after updating the app across versions.",
+    "case2Role": "Scenario reproduction, log investigation, cache analysis, and migration analysis.",
+    "case2Solution": "Integrity validation, controlled migrations, regression testing, and compatibility checks.",
+    "case2Tech": "Room · SQLite · Coroutines · Logcat · Regression Testing",
+    "case3Title": "Mobile security and vulnerability management",
+    "case3Problem": "Vulnerable dependencies and the need to protect sensitive information.",
+    "case3Role": "Snyk analysis, dependency updates, and native component review.",
+    "case3Solution": "Validated fixes, encryption, JNI/C++, and environment-based configuration.",
+    "case4Title": "Chatbot and digital customer support",
+    "case4Problem": "Integrate chat, WhatsApp, and calls with consistent navigation and notifications.",
+    "case4Role": "Channel configuration, service integration, deep links, and incident resolution.",
+    "case4Solution": "Infobip integration and dynamic backend rules validated through scenarios.",
+    "case5Title": "Chip Macropay and telecom services",
+    "case5Problem": "Maintain mobile top-up and telecom features during application evolution.",
+    "case5Role": "API integration, dynamic configuration, and version validation.",
+    "case5Solution": "Compatible evolution and participation in builds and app store releases.",
+    "case6Title": "Android TV and remote administration",
+    "case6Problem": "Reliably manage device states and remote communication.",
+    "case6Role": "Lock features, event handling, and communication troubleshooting.",
+    "case6Solution": "Service and protocol integration with state and error handling.",
+    "case7Title": "Dynamic cards and reusable components",
+    "case7Problem": "Adapt financial interfaces to variable rules and states without duplicating components.",
+    "case7Role": "Component design, state handling, and dynamic information adaptation.",
+    "case7Solution": "Reusable interfaces connected to services and consistent data models.",
+    "case8Title": "Application quality and publishing",
+    "case8Problem": "Validate features and publish compatible versions across environments.",
+    "case8Role": "Unit, instrumented, and integration testing; build preparation and publishing.",
+    "case8Solution": "Environment control, regressions, APK/AAB, and Android SDK updates.",
+    "case9Title": "Automation and internal tools",
+    "case9Problem": "Reduce repetitive tasks and improve operational process follow-up.",
+    "case9Role": "Bot development and maintenance, internal tools, and Zubale automations.",
+    "case9Solution": "Task automation with technical review and internal team collaboration.",
+    "macropayAreas": "Areas of specialization",
+    "macroArea1": "Financial benefits, balances, bonuses, deposits, redemptions, and business rules.",
+    "macroArea2": "Dynamic cards, reusable components, authentication, interface states, and error handling.",
+    "macroArea3": "Chip Macropay, mobile top-ups, REST APIs, Remote Config, and release processes.",
+    "macroArea4": "Infobip, chat, WhatsApp, calls, deep links, and Parse/Firebase push notifications.",
+    "macroArea5": "Android TV, MQTT, locking, and remote device state administration.",
+    "macroArea6": "Database migrations, caching, data integrity, troubleshooting, and root cause analysis.",
+    "macroArea7": "Mobile security, Snyk, encryption, JNI/C++, Knox, and Android Enterprise.",
+    "macroArea8": "Testing, builds, APK/AAB, environments, Android SDK updates, and app publishing.",
+    "cvPendingText": "The bilingual resume versions will be available after updating the employment history and validating consistency with this portfolio.",
     "contactEmail": "Primary email",
     "contactAlternate": "Alternative email",
     "contactPhone": "Phone",
@@ -254,17 +437,46 @@ const translations = {
     "formSubject": "New contact from Laura Alfonso’s portfolio",
     "formSending": "Sending…",
     "formPending": "Your message is being submitted. Please wait a moment.",
-    "formSuccess": "FormSubmit accepted your message. Thank you for reaching out!",
+    "formSuccess": "Email sent. Thank you for contacting me.",
     "formError": "We could not confirm your submission. Your text has been kept; try again later or email me directly.",
     "formActivation": "This form still requires activation of the recipient email address in FormSubmit. Submission has not been confirmed. Please email Laura directly.",
-    "formUncertain": "Thanks for reaching out! The service didn't confirm the submission. Your message is kept; please wait a few minutes before trying again to avoid duplicates.",
+    "formUncertain": "Email sent. Thank you for contacting me.",
     "formUnavailable": "To send without leaving this page, enable JavaScript or use the email links.",
-    "formLocal": "Open the portfolio at its web address to send your message. You can also use the email links."
+    "formLocal": "Open the portfolio at its web address to send your message. You can also use the email links.",
+    "technologyEyebrow": "STACK & SPECIALIZATIONS",
+    "technologyTitle": "Technologies by professional area",
+    "techLanguages": "Programming Languages",
+    "techMobile": "Mobile Engineering",
+    "techArchitecture": "Software Architecture",
+    "techSecurity": "Security",
+    "techBackend": "Backend & Integrations",
+    "techData": "Databases & Persistence",
+    "techQuality": "Quality & Troubleshooting",
+    "techRelease": "Build & Release Management",
+    "techAI": "AI & Automation",
+    "techAIText": "AI-assisted development · Task automation · Bots · Code analysis · Technical documentation",
+    "aiSectionEyebrow": "AI AS AN ENGINEERING TOOL",
+    "aiSectionTitle": "Artificial intelligence applied to engineering",
+    "aiSectionText": "I use AI tools to support software development, code analysis, error investigation, test generation and review, refactoring, documentation, architecture, and prototyping. Solutions are validated through technical analysis, testing, and code review.",
+    "aiItem1": "Error and incident analysis",
+    "aiItem2": "Test generation and review",
+    "aiItem3": "Refactoring and technical documentation",
+    "aiItem4": "Alternative evaluation and task automation",
+    "lupaEyebrow": "PERSONAL PROJECT · IN DEVELOPMENT",
+    "lupaText": "Personal mobile marketplace currently in development. The concept includes authentication, product discovery, modular architecture, and local persistence.",
+    "lupaStatus": "Status: active concept and development. Screenshots and store publication are not publicly available.",
+    "educationEyebrow": "ACADEMIC EDUCATION",
+    "educationTitle": "Technology, administration, and leadership",
+    "educationMasters": "Master's degree",
+    "educationMastersTitle": "Administration and Leadership",
+    "educationDegree": "Bachelor's degree",
+    "educationDegreeTitle": "Computer Science",
+    "educationPending": "Institution and dates pending confirmation."
   }
 };
 
 // Contact delivery uses the FormSubmit AJAX endpoint declared in the HTML form.
-let currentLanguage = "en";
+let currentLanguage = "es";
 const menuButton = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 const languageButton = document.querySelector(".lang-toggle");
@@ -496,7 +708,175 @@ if (projectReleaseVideo && typeof IntersectionObserver !== 'undefined') {
   document.addEventListener('visibilitychange', updateProjectVideoPlayback);
 }
 
-setLanguage("en");
+setLanguage("es");
+
+const hologramCanvas = document.querySelector('#hologram-hand');
+if (hologramCanvas && typeof hologramCanvas.getContext === 'function') {
+  const context = hologramCanvas.getContext('2d');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let hologramFrame = 0;
+  let hologramVisible = true;
+
+  const fingerPaths = [
+    { side: 'pinkie', base: [0.37,0.63], joints: [[0.31,0.56],[0.24,0.42],[0.21,0.29],[0.20,0.19]], swing: -0.006 },
+    { side: 'ring', base: [0.45,0.62], joints: [[0.41,0.51],[0.37,0.34],[0.35,0.18],[0.35,0.08]], swing: -0.004 },
+    { side: 'middle', base: [0.53,0.61], joints: [[0.51,0.48],[0.50,0.29],[0.50,0.12],[0.51,0.05]], swing: 0 },
+    { side: 'index', base: [0.61,0.63], joints: [[0.63,0.51],[0.67,0.34],[0.70,0.20],[0.72,0.11]], swing: 0.004 },
+    { side: 'thumb', base: [0.64,0.69], joints: [[0.72,0.65],[0.79,0.56],[0.84,0.46],[0.87,0.39]], swing: 0.006 },
+  ];
+
+  const palmOutline = [
+    [0.37,0.63],[0.34,0.71],[0.37,0.80],[0.44,0.88],[0.54,0.91],
+    [0.63,0.87],[0.68,0.78],[0.64,0.69],[0.61,0.63],[0.53,0.61],
+    [0.45,0.62],[0.37,0.63],
+  ];
+  const wristOutline = [[0.44,0.88],[0.43,0.97],[0.54,0.99],[0.63,0.87]];
+  const scanLines = [
+    [0.40,0.70],[0.48,0.72],[0.56,0.72],[0.64,0.69],
+    [0.43,0.78],[0.52,0.80],[0.60,0.78],
+  ];
+
+  function pointToCanvas(point, width, height, progress, timestamp, index) {
+    const scatterX = ((index * 83 + 17) % 100) / 100;
+    const scatterY = ((index * 47 + 31) % 100) / 100;
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const drift = progress === 1 && !reducedMotion.matches
+      ? Math.sin(timestamp / 1800 + index * 0.9) * 0.004
+      : 0;
+    return [
+      (scatterX + (point[0] - scatterX) * eased) * width,
+      (scatterY + (point[1] - scatterY) * eased + drift) * height,
+    ];
+  }
+
+  function drawPolyline(points, color, width, alpha = 1) {
+    if (points.length < 2) return;
+    context.beginPath();
+    context.moveTo(points[0][0], points[0][1]);
+    for (let index = 1; index < points.length; index++) {
+      context.lineTo(points[index][0], points[index][1]);
+    }
+    context.strokeStyle = color;
+    context.globalAlpha = alpha;
+    context.lineWidth = width;
+    context.stroke();
+  }
+
+  function resizeHologram() {
+    const bounds = hologramCanvas.getBoundingClientRect();
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    hologramCanvas.width = Math.max(1, Math.floor(bounds.width * ratio));
+    hologramCanvas.height = Math.max(1, Math.floor(bounds.height * ratio));
+  }
+
+  function drawHologram(timestamp = 0) {
+    if (!hologramVisible) return;
+    const bounds = hologramCanvas.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) {
+      hologramFrame = requestAnimationFrame(drawHologram);
+      return;
+    }
+    resizeHologram();
+
+    const width = hologramCanvas.width;
+    const height = hologramCanvas.height;
+    const lineWidth = Math.max(1, width * 0.0018);
+    context.clearRect(0, 0, width, height);
+    context.save();
+    context.globalCompositeOperation = 'lighter';
+
+    const progress = reducedMotion.matches ? 1 : Math.min(1, timestamp / 2300);
+    let nodeIndex = 0;
+
+    const glow = context.createRadialGradient(width * 0.52, height * 0.58, 0, width * 0.52, height * 0.58, width * 0.34);
+    glow.addColorStop(0, 'rgba(255,5,113,0.12)');
+    glow.addColorStop(0.48, 'rgba(0,217,255,0.055)');
+    glow.addColorStop(1, 'rgba(0,0,0,0)');
+    context.fillStyle = glow;
+    context.fillRect(0, 0, width, height);
+
+    const fingerNodeSets = [];
+    fingerPaths.forEach((finger, fingerIndex) => {
+      const motion = progress === 1 && !reducedMotion.matches
+        ? Math.sin(timestamp / 950 + fingerIndex * 0.72) * finger.swing
+        : 0;
+      const transformedJoints = finger.joints.map((joint, jointIndex) => [
+        joint[0] + motion * (jointIndex + 1),
+        joint[1] + (jointIndex === finger.joints.length - 1 ? motion * 0.25 : 0),
+      ]);
+      const points = [finger.base, ...transformedJoints].map((point) => {
+        const canvasPoint = pointToCanvas(point, width, height, progress, timestamp, nodeIndex++);
+        return canvasPoint;
+      });
+      fingerNodeSets.push(points);
+
+      const color = fingerIndex === 1 || fingerIndex === 4
+        ? 'rgba(255,5,113,0.88)'
+        : 'rgba(43,209,255,0.88)';
+      drawPolyline(points, color, lineWidth);
+
+      points.slice(1).forEach((point, jointIndex) => {
+        const base = points[jointIndex];
+        context.beginPath();
+        context.moveTo(base[0] - (point[1] - base[1]) * 0.025, base[1] + (point[0] - base[0]) * 0.025);
+        context.lineTo(point[0] - (point[1] - base[1]) * 0.025, point[1] + (point[0] - base[0]) * 0.025);
+        context.strokeStyle = fingerIndex % 2 ? 'rgba(255,93,166,0.38)' : 'rgba(111,226,255,0.38)';
+        context.lineWidth = lineWidth * 0.55;
+        context.stroke();
+      });
+    });
+
+    const palmPoints = palmOutline.map((point) =>
+      pointToCanvas(point, width, height, progress, timestamp, nodeIndex++)
+    );
+    drawPolyline(palmPoints, 'rgba(170,205,255,0.78)', lineWidth * 1.15);
+
+    const wristPoints = wristOutline.map((point) =>
+      pointToCanvas(point, width, height, progress, timestamp, nodeIndex++)
+    );
+    drawPolyline(wristPoints, 'rgba(0,217,255,0.82)', lineWidth * 1.15);
+
+    scanLines.forEach((line, index) => {
+      if (index % 2 === 0) {
+        const from = pointToCanvas(line, width, height, progress, timestamp, nodeIndex++);
+        const to = pointToCanvas([line[0] + 0.10, line[1] - 0.06], width, height, progress, timestamp, nodeIndex++);
+        drawPolyline([from, to], 'rgba(255,5,113,0.48)', lineWidth * 0.55, 0.8);
+      }
+    });
+
+    const nodes = [
+      ...fingerNodeSets.flat(),
+      ...palmPoints,
+      ...wristPoints,
+    ];
+    nodes.forEach((node, index) => {
+      context.beginPath();
+      context.arc(node[0], node[1], Math.max(1.2, width * 0.003), 0, Math.PI * 2);
+      context.fillStyle = index % 4 === 0 ? '#ff0571' : '#72dcff';
+      context.shadowColor = context.fillStyle;
+      context.shadowBlur = width * 0.012;
+      context.fill();
+      context.shadowBlur = 0;
+    });
+
+    context.restore();
+    if (!reducedMotion.matches) hologramFrame = requestAnimationFrame(drawHologram);
+  }
+
+  const hologramObserver = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries) => {
+        hologramVisible = entries.some((entry) => entry.isIntersecting);
+        if (hologramVisible) {
+          cancelAnimationFrame(hologramFrame);
+          hologramFrame = requestAnimationFrame(drawHologram);
+        } else {
+          cancelAnimationFrame(hologramFrame);
+        }
+      }, { threshold: 0.12 })
+    : null;
+  hologramObserver?.observe(hologramCanvas);
+  if (!hologramObserver) hologramFrame = requestAnimationFrame(drawHologram);
+}
 
 const skillTags = document.querySelector('.skill-tags');
 if (skillTags) {

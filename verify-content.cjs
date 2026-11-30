@@ -46,5 +46,6 @@ assert.ok(html.includes('id="form-status"'));
 assert.ok(!js.includes('FORM_ENDPOINT'));
 assert.equal((html.match(/class="value-card"/g)||[]).length,4);
 assert.equal((html.match(/class="cert"/g)||[]).length,14);
-assert.equal((html.match(/\bdownload\b/g)||[]).length,2);
-console.log('PASS: initialization; ES/EN/ES text, alt, aria-label, metadata, document title; AJAX form action and fields, email/phone links; dictionary parity and no duplicates; Mexico image; preserved certificates, cards and CV links.');
+assert.equal((html.match(/\bdownload\b/g)||[]).length,0);
+assert.ok(html.includes('cvPendingText'));
+console.log('PASS: initialization; ES/EN/ES text, alt, aria-label, metadata, document title; AJAX form action and fields, email/phone links; dictionary parity and no duplicates; Mexico image; preserved certificates and cards; CV links intentionally pending.');

@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#1f242d" />
     <meta
       name="description" data-i18n-content="pageDescription"
-      content="Portafolio de Laura Alfonso Contreras, Senior Software Developer especializada en desarrollo Mobile, Android, Kotlin, Jetpack Compose y React Native."
+      content="Portafolio de Laura Alfonso Contreras, Senior Software Engineer especializada en Android, Kotlin, React Native, seguridad móvil, troubleshooting y publicación de software."
     />
     <link rel="canonical" href="https://lauraac.github.io/PortafolioLau14/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Laura Alfonso Contreras | Senior Software Developer" />
+    <meta property="og:title" content="Laura Alfonso Contreras | Senior Software Engineer" />
     <meta property="og:description" content="Desarrolladora Mobile Senior especializada en Android, Android TV y React Native. Conoce mi experiencia, proyectos y certificaciones." />
     <meta property="og:image" content="https://lauraac.github.io/PortafolioLau14/assets/images/portfolio-preview.png" />
     <meta property="og:image:secure_url" content="https://lauraac.github.io/PortafolioLau14/assets/images/portfolio-preview.png" />
@@ -20,7 +20,7 @@
     <meta property="og:url" content="https://lauraac.github.io/PortafolioLau14/" />
     <meta property="og:site_name" content="Portafolio de Laura Alfonso Contreras" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Laura Alfonso Contreras | Senior Software Developer" />
+    <meta name="twitter:title" content="Laura Alfonso Contreras | Senior Software Engineer" />
     <meta name="twitter:description" content="Desarrolladora Mobile Senior especializada en Android, Android TV y React Native. Conoce mi experiencia, proyectos y certificaciones." />
     <meta name="twitter:image" content="https://lauraac.github.io/PortafolioLau14/assets/images/portfolio-preview.png" />
     <link rel="icon" type="image/png" href="assets/images/mexico.png" />
@@ -45,10 +45,11 @@
           ☰
         </button>
         <div class="nav-links" id="nav-links">
-          <a href="#sobre-mi" data-i18n="navAbout">Sobre mí</a>
+          <a href="#ingenieria" data-i18n="navEngineering">Ingeniería</a>
+          <a href="#casos" data-i18n="navCases">Casos</a>
           <a href="#experiencia" data-i18n="navExperience">Experiencia</a>
+          <a href="#tecnologias" data-i18n="navTechnologies">Tecnologías</a>
           <a href="#proyectos" data-i18n="navProjects">Proyectos</a>
-          <a href="#certificaciones" data-i18n="navCerts">Certificaciones</a>
           <a href="#contacto" data-i18n="navContact">Contacto</a>
           <button
             class="lang-toggle"
@@ -64,20 +65,15 @@
       <section class="hero" id="inicio" aria-labelledby="hero-title">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow" data-i18n="heroEyebrow">ANDROID · REACT NATIVE · ANDROID TV</p>
-            <h1 id="hero-title"><span data-i18n="heroRole">Desarrolladora de Software</span> <span class="hero-accent" data-i18n="heroSeniority">Senior</span></h1>
-            <p class="lead" data-i18n="heroLead">Desarrollo aplicaciones móviles seguras, escalables y listas para producción.</p>
-            <p class="quote" data-i18n="quote">“Cada desafío es una oportunidad para aprender, adaptarme y llegar más lejos.”</p>
-            <div class="actions">
-              <a
-                class="btn btn-primary"
-                href="#proyectos"
-                data-i18n="viewProjects"
-                >Ver proyectos</a
-              >
-              <a class="btn btn-outline" href="#contacto" data-i18n="contactMe"
-                >Contáctame</a
-              >
+            <p class="eyebrow" data-i18n="heroEyebrow">MOBILE ENGINEERING · SYSTEM RELIABILITY · AUTOMATION</p>
+            <h1 id="hero-title" data-i18n="heroTitle">Senior Software Engineer</h1>
+            <p class="lead" data-i18n="heroLead">Mobile Engineering · System Reliability · Automation</p>
+            <p class="hero-summary" data-i18n="heroSummary">Soy desarrolladora de software Senior especializada en ingeniería móvil, desarrollo Android, React Native y soluciones empresariales. Combino arquitectura, integración de servicios, seguridad, análisis de incidencias y mantenimiento de aplicaciones en producción.</p>
+            <div class="actions hero-actions">
+              <a class="btn btn-primary" href="#casos" data-i18n="viewCases">Explorar casos</a>
+              <a class="btn btn-outline" href="https://www.linkedin.com/in/laura-alfonso-974689107/" target="_blank" rel="noopener noreferrer" data-i18n="linkedInAction">LinkedIn</a>
+              <a class="btn btn-outline" href="https://github.com/lauraac" target="_blank" rel="noopener noreferrer" data-i18n="gitHubAction">GitHub</a>
+              <a class="btn btn-quiet" href="#contacto" data-i18n="contactMe">Contacto</a>
             </div>
           </div>
           <div class="hero-media">
@@ -94,6 +90,38 @@
             <div class="media-fallback" aria-hidden="true">
               LAC<span>✦</span>
             </div>
+          </div>
+        </div>
+      </section>
+      <section class="section engineering-section" id="ingenieria" aria-labelledby="engineering-title">
+        <div class="container">
+          <p class="eyebrow" data-i18n="engineeringEyebrow">INGENIERÍA DE SOFTWARE</p>
+          <h2 id="engineering-title" data-i18n="engineeringTitle">Experiencia técnica transversal</h2>
+          <div class="engineering-grid">
+            <article><h3 data-i18n="engSoftwareTitle">Software Engineering</h3><p data-i18n="engSoftwareText">Desarrollo de funcionalidades, arquitectura, integración de servicios REST y mantenimiento de código.</p></article>
+            <article><h3 data-i18n="engTroubleTitle">Troubleshooting & Root Cause Analysis</h3><p data-i18n="engTroubleText">Diagnóstico de incidencias, análisis de logs, reproducción de escenarios y validación de soluciones.</p></article>
+            <article><h3 data-i18n="engReliabilityTitle">System Reliability</h3><p data-i18n="engReliabilityText">Estabilidad de aplicaciones, manejo de excepciones, persistencia, Crashlytics y pruebas de regresión.</p></article>
+            <article><h3 data-i18n="engSecurityTitle">Security & Privacy</h3><p data-i18n="engSecurityText">Protección de información sensible, cifrado, JNI, gestión de dependencias y vulnerabilidades móviles.</p></article>
+            <article><h3 data-i18n="engReleaseTitle">Release Management</h3><p data-i18n="engReleaseText">Gestión de builds, APK/AAB, ambientes DEV/QA/UAT/PROD y publicación en tiendas.</p></article>
+            <article><h3 data-i18n="engAutomationTitle">Automation & Operational Support</h3><p data-i18n="engAutomationText">Bots, herramientas internas, automatización de tareas y seguimiento de incidencias operativas.</p></article>
+            <article><h3 data-i18n="engCollaborationTitle">Technical Collaboration</h3><p data-i18n="engCollaborationText">Comunicación con desarrollo, QA y equipos backend para resolver problemas y validar cambios.</p></article>
+          </div>
+        </div>
+      </section>
+      <section class="section section-alt" id="casos" aria-labelledby="cases-title">
+        <div class="container">
+          <p class="eyebrow" data-i18n="casesEyebrow">EVIDENCIA DE PROCESO</p>
+          <h2 id="cases-title" data-i18n="casesTitle">Engineering Case Studies</h2>
+          <div class="case-grid">
+            <details class="case-card"><summary><span>01</span><strong data-i18n="case1Title">Club Macropay y beneficios financieros</strong></summary><div class="case-content"><p><b data-i18n="caseProblemLabel">Problema:</b> <span data-i18n="case1Problem">Representar saldos, movimientos, bonificaciones y reglas de negocio con experiencias coherentes.</span></p><p><b data-i18n="caseRoleLabel">Participación:</b> <span data-i18n="case1Role">Desarrollo de funcionalidades, interfaces, persistencia e integración con servicios REST.</span></p><p><b data-i18n="caseSolutionLabel">Solución:</b> <span data-i18n="case1Solution">Componentes, Jetpack Compose, reglas de negocio y actualización de modelos de datos.</span></p><p class="meta" data-i18n="case1Tech">Kotlin · Compose · REST · Room · Jetpack · MVVM</p></div></details>
+            <details class="case-card"><summary><span>02</span><strong data-i18n="case2Title">Migración de datos y compatibilidad</strong></summary><div class="case-content"><p><b data-i18n="caseProblemLabel">Problema:</b> <span data-i18n="case2Problem">Datos incompletos o inconsistentes tras actualizar la aplicación entre versiones.</span></p><p><b data-i18n="caseRoleLabel">Participación:</b> <span data-i18n="case2Role">Reproducción del escenario, investigación de logs y análisis de caché y migraciones.</span></p><p><b data-i18n="caseSolutionLabel">Solución:</b> <span data-i18n="case2Solution">Validación de integridad, migraciones controladas, pruebas de regresión y compatibilidad.</span></p><p class="meta" data-i18n="case2Tech">Room · SQLite · Coroutines · Logcat · Regresión</p></div></details>
+            <details class="case-card"><summary><span>03</span><strong data-i18n="case3Title">Seguridad y vulnerabilidades móviles</strong></summary><div class="case-content"><p><b data-i18n="caseProblemLabel">Problema:</b> <span data-i18n="case3Problem">Dependencias vulnerables y protección de información sensible.</span></p><p><b data-i18n="caseRoleLabel">Participación:</b> <span data-i18n="case3Role">Análisis con Snyk, actualización de dependencias y revisión de componentes nativos.</span></p><p><b data-i18n="caseSolutionLabel">Solución:</b> <span data-i18n="case3Solution">Correcciones validadas, cifrado, JNI/C++ y configuración por ambientes.</span></p><p class="meta">Kotlin · Gradle · JNI · C++ · Snyk · Knox</p></div></details>
+            <details class="case-card"><summary><span>04</span><strong data-i18n="case4Title">Chatbot y atención digital</strong></summary><div class="case-content"><p><b data-i18n="caseProblemLabel">Problema:</b> <span data-i18n="case4Problem">Integrar chat, WhatsApp y llamadas con navegación y notificaciones coherentes.</span></p><p><b data-i18n="caseRoleLabel">Participación:</b> <span data-i18n="case4Role">Configuración de canales, servicios, deep links y resolución de incidencias.</span></p><p><b data-i18n="caseSolutionLabel">Solución:</b> <span data-i18n="case4Solution">Integración con Infobip y reglas dinámicas del backend, validadas por escenarios.</span></p><p class="meta">Infobip · REST · Deep Links · Push</p></div></details>
+            <details class="case-card"><summary><span>05</span><strong data-i18n="case5Title">Chip Macropay y telecomunicaciones</strong></summary><div class="case-content"><p><b data-i18n="caseProblemLabel">Problema:</b> <span data-i18n="case5Problem">Mantener funcionalidades de recarga y servicios móviles durante la evolución de la app.</span></p><p><b data-i18n="caseRoleLabel">Participación:</b> <span data-i18n="case5Role">Integración de APIs, configuración dinámica y validación de versiones.</span></p><p><b data-i18n="caseSolutionLabel">Solución:</b> <span data-i18n="case5Solution">Evolución compatible y participación en builds y publicaciones de tiendas.</span></p><p class="meta">REST · Remote Config · Gradle · Android</p></div></details>
+            <details class="case-card"><summary><span>06</span><strong data-i18n="case6Title">Android TV y administración remota</strong></summary><div class="case-content"><p><b data-i18n="caseProblemLabel">Problema:</b> <span data-i18n="case6Problem">Administrar estados de dispositivos y comunicación remota de forma confiable.</span></p><p><b data-i18n="caseRoleLabel">Participación:</b> <span data-i18n="case6Role">Desarrollo de bloqueos, eventos y diagnóstico de comunicaciones.</span></p><p><b data-i18n="caseSolutionLabel">Solución:</b> <span data-i18n="case6Solution">Integración de servicios y protocolos con manejo de estados y errores.</span></p><p class="meta">Android TV · MQTT · REST · Estados</p></div></details>
+            <details class="case-card"><summary><span>07</span><strong data-i18n="case7Title">Tarjetas dinámicas y componentes reutilizables</strong></summary><div class="case-content"><p><b data-i18n="caseProblemLabel">Problema:</b> <span data-i18n="case7Problem">Adaptar interfaces financieras a reglas y estados variables sin duplicar componentes.</span></p><p><b data-i18n="caseRoleLabel">Participación:</b> <span data-i18n="case7Role">Diseño de componentes, estados y adaptación de información dinámica.</span></p><p><b data-i18n="caseSolutionLabel">Solución:</b> <span data-i18n="case7Solution">Interfaces reutilizables conectadas con servicios y modelos consistentes.</span></p><p class="meta">Compose · MVVM · REST · Componentes reutilizables</p></div></details>
+            <details class="case-card"><summary><span>08</span><strong data-i18n="case8Title">Calidad y publicación de aplicaciones</strong></summary><div class="case-content"><p><b data-i18n="caseProblemLabel">Problema:</b> <span data-i18n="case8Problem">Validar funcionalidades y publicar versiones compatibles entre ambientes.</span></p><p><b data-i18n="caseRoleLabel">Participación:</b> <span data-i18n="case8Role">Pruebas unitarias, instrumentadas e integración; preparación y publicación de builds.</span></p><p><b data-i18n="caseSolutionLabel">Solución:</b> <span data-i18n="case8Solution">Control de ambientes, regresiones, APK/AAB y actualización de SDK.</span></p><p class="meta">Gradle · Google Play · DEV · QA · UAT · PROD</p></div></details>
+            <details class="case-card"><summary><span>09</span><strong data-i18n="case9Title">Automatización y herramientas internas</strong></summary><div class="case-content"><p><b data-i18n="caseProblemLabel">Problema:</b> <span data-i18n="case9Problem">Reducir tareas repetidas y mejorar el seguimiento de procesos operativos.</span></p><p><b data-i18n="caseRoleLabel">Participación:</b> <span data-i18n="case9Role">Desarrollo y mantenimiento de bots, herramientas internas y automatizaciones en Zubale.</span></p><p><b data-i18n="caseSolutionLabel">Solución:</b> <span data-i18n="case9Solution">Automatización de tareas con revisión técnica y colaboración con equipos internos.</span></p><p class="meta">JavaScript · TypeScript · React Native · Automatización</p></div></details>
           </div>
         </div>
       </section>
@@ -140,20 +168,7 @@
             </article>
             <article class="panel">
               <h3 data-i18n="cvTitle">Currículum</h3>
-              <p data-i18n="cvText">Descarga mi trayectoria profesional en el idioma que prefieras.</p>
-              <div class="actions">
-                <a
-                  class="btn btn-small btn-outline"
-                  href="assets/cv/Laura_Alfonso_CV_ES.pdf"
-                  download
-                   data-i18n="cvSpanish">CV en español</a
-                ><a
-                  class="btn btn-small btn-outline"
-                  href="assets/cv/Laura_Alfonso_CV_EN.pdf"
-                  download
-                   data-i18n="cvEnglish">CV en inglés</a
-                >
-              </div>
+              <p data-i18n="cvPendingText">Las versiones bilingües serán disponibles después de actualizar el historial laboral y validar su consistencia con este portafolio.</p>
             </article>
           </div>
         </div>
@@ -195,12 +210,23 @@
           <p class="eyebrow" data-i18n="experienceEyebrow">TRAYECTORIA</p>
           <h2 data-i18n="experienceTitle">Experiencia profesional</h2>
           <div class="timeline">
-            <article class="timeline-item">
+            <article class="timeline-item timeline-featured">
               <div>
                 <h3>Macropay</h3>
-                <p class="meta" data-i18n="macropayDates">Ingeniera Mobile Senior · Ago 2024 – Actualidad</p>
+                <p class="meta" data-i18n="macropayDates">Ingeniera Mobile Senior · Agosto 2024 – Noviembre 2026</p>
               </div>
-              <p data-i18n="macropayText">Desarrollo y mantenimiento de aplicaciones Android en producción, integración de SDKs y servicios, notificaciones, mejoras de seguridad, pruebas y publicación de versiones.</p>
+              <p data-i18n="macropayText">Participación en el desarrollo y mantenimiento de aplicaciones Android empresariales, incluyendo Club Macropay, beneficios financieros, Apartadito, Macropay Chip, chat, Live Chat, notificaciones, tarjetas dinámicas, Android TV y publicación de versiones.</p>
+              <div class="experience-chips"><span>Club Macropay</span><span>Apartadito</span><span>REST APIs</span><span>Compose</span><span>Room</span><span>Firebase</span><span>Android TV</span><span>Security</span><span>Releases</span></div>
+              <details class="experience-detail"><summary data-i18n="macropayAreas">Áreas de especialización</summary><ul>
+                <li data-i18n="macroArea1">Beneficios financieros, saldos, bonificaciones, depósitos, canjes y reglas de negocio.</li>
+                <li data-i18n="macroArea2">Tarjetas dinámicas, componentes reutilizables, autenticación, estados de interfaz y manejo de errores.</li>
+                <li data-i18n="macroArea3">Chip Macropay, recargas, APIs REST, Remote Config y procesos de liberación.</li>
+                <li data-i18n="macroArea4">Infobip, chat, WhatsApp, llamadas, deep links y notificaciones push con Parse/Firebase.</li>
+                <li data-i18n="macroArea5">Android TV, MQTT, bloqueo y administración remota de estados de dispositivos.</li>
+                <li data-i18n="macroArea6">Migraciones de bases de datos, caché, integridad de datos, troubleshooting y causa raíz.</li>
+                <li data-i18n="macroArea7">Seguridad móvil, Snyk, cifrado, JNI/C++, Knox y Android Enterprise.</li>
+                <li data-i18n="macroArea8">Pruebas, builds, APK/AAB, ambientes, SDK de Android y publicación en tiendas.</li>
+              </ul></details>
             </article>
             <article class="timeline-item">
               <div>
@@ -219,12 +245,48 @@
           </div>
         </div>
       </section>
+      <section class="section" id="tecnologias" aria-labelledby="technology-title">
+        <div class="container">
+          <p class="eyebrow" data-i18n="technologyEyebrow">STACK Y ESPECIALIZACIONES</p>
+          <h2 id="technology-title" data-i18n="technologyTitle">Tecnologías por área profesional</h2>
+          <div class="technology-grid">
+            <article><h3 data-i18n="techLanguages">Programming Languages</h3><p>Kotlin · Java · C++ · TypeScript · JavaScript</p></article>
+            <article><h3 data-i18n="techMobile">Mobile Engineering</h3><p>Android SDK · Jetpack Compose · XML · Android TV · React Native</p></article>
+            <article><h3 data-i18n="techArchitecture">Software Architecture</h3><p>Clean Architecture · MVVM · Modular · Hilt · Dagger · Coroutines · StateFlow</p></article>
+            <article><h3 data-i18n="techSecurity">Security</h3><p>Samsung Knox · Android Enterprise · JNI · Snyk · Encryption</p></article>
+            <article><h3 data-i18n="techBackend">Backend & Integrations</h3><p>REST APIs · Retrofit · Firebase · Parse · Infobip · MQTT · JSON</p></article>
+            <article><h3 data-i18n="techData">Databases & Persistence</h3><p>Room · SQLite · MongoDB · PostgreSQL</p></article>
+            <article><h3 data-i18n="techQuality">Quality & Troubleshooting</h3><p>Crashlytics · Postman · Logcat · Unit · Instrumented · Integration · RCA</p></article>
+            <article><h3 data-i18n="techRelease">Build & Release Management</h3><p>Git · GitHub · Gradle · Google Play Console · APK/AAB · Staging Environments</p></article>
+            <article><h3 data-i18n="techAI">AI & Automation</h3><p data-i18n="techAIText">Desarrollo asistido por IA · Automatización de tareas · Bots · Análisis de código · Documentación técnica</p></article>
+          </div>
+        </div>
+      </section>
+      <section class="section section-alt ai-section" id="ia" aria-labelledby="ai-section-title">
+        <div class="container ai-grid">
+          <div>
+            <p class="eyebrow" data-i18n="aiSectionEyebrow">IA COMO HERRAMIENTA DE INGENIERÍA</p>
+            <h2 id="ai-section-title" data-i18n="aiSectionTitle">Inteligencia artificial aplicada al desarrollo</h2>
+            <p data-i18n="aiSectionText">Utilizo herramientas de IA para apoyar el desarrollo de software, análisis de código, investigación de errores, generación y revisión de pruebas, refactorización, documentación, arquitectura y prototipado. Las soluciones se validan mediante análisis técnico, pruebas y revisión del código.</p>
+            <ul class="ai-list"><li data-i18n="aiItem1">Análisis de errores e incidentes</li><li data-i18n="aiItem2">Generación y revisión de pruebas</li><li data-i18n="aiItem3">Refactorización y documentación técnica</li><li data-i18n="aiItem4">Evaluación de alternativas y automatización de tareas</li></ul>
+          </div>
+          <div class="hologram-panel">
+            <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+              <source src="assets/video/ia.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </section>
       <section class="section" id="proyectos">
         <div class="container">
           <p class="eyebrow" data-i18n="projectsEyebrow">TRABAJO DESTACADO</p>
           <h2 data-i18n="projectsTitle">Proyectos y especialidades</h2>
           <p class="section-intro" data-i18n="projectsNote">Algunos desarrollos profesionales son privados; aquí describo mis aportaciones sin exponer código ni información confidencial.</p>
 
+          <article class="lupa-feature">
+            <div><p class="eyebrow" data-i18n="lupaEyebrow">PROYECTO PERSONAL · EN DESARROLLO</p><h3>LUPA</h3><p data-i18n="lupaText">Marketplace móvil personal actualmente en desarrollo. El concepto incluye autenticación, exploración de productos, arquitectura modular y persistencia local.</p><p class="meta" data-i18n="lupaStatus">Estado: concepto y desarrollo activo. Capturas y publicación no disponibles públicamente.</p></div>
+            <div class="lupa-stack"><span>Kotlin</span><span>Compose</span><span>Clean Architecture</span><span>Hilt</span><span>Room</span><span>Supabase</span></div>
+          </article>
           <div class="cards">
             <article class="project-card">
               <div class="project-art art-pink">
@@ -291,6 +353,16 @@
                 <p class="meta">Android TV · React Native · TypeScript</p>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="formacion" aria-labelledby="education-title">
+        <div class="container">
+          <p class="eyebrow" data-i18n="educationEyebrow">FORMACIÓN ACADÉMICA</p>
+          <h2 id="education-title" data-i18n="educationTitle">Tecnología, administración y liderazgo</h2>
+          <div class="education-grid">
+            <article><span data-i18n="educationMasters">Maestría</span><h3 data-i18n="educationMastersTitle">Administración y Liderazgo</h3><p data-i18n="educationPending">Institución y fechas pendientes de confirmación.</p></article>
+            <article><span data-i18n="educationDegree">Licenciatura</span><h3 data-i18n="educationDegreeTitle">Informática</h3><p data-i18n="educationPending">Institución y fechas pendientes de confirmación.</p></article>
           </div>
         </div>
       </section>
