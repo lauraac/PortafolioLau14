@@ -20,26 +20,22 @@
 
 - Git contiene versiones históricas de CV en `docs/Laura CV Español.pdf`, `docs/Laura CV Ingles.pdf` y `docs/Laura.pdf`.
 - Esas versiones fueron eliminadas del estado actual en la actualización de noviembre de 2026.
-- Los botones actuales de CV se dejaron sin enlace activo hasta revisar y actualizar ambas versiones.
+- El portafolio enlaza las versiones actualizadas del CV en español e inglés en `assets/archivos/`.
 - Se encontraron solo dos archivos PDF relevantes en el historial. No se encontraron recursos históricos de Tetris ni de LUPA.
 - No existen otras ramas locales o remotas disponibles además de `master`/`origin/master`.
-- El sitio publicado muestra el mismo estado sin CV disponibles: los enlaces existentes apuntan a `assets/cv/Laura_Alfonso_CV_ES.pdf` y `assets/cv/Laura_Alfonso_CV_EN.pdf`, que no existen.
+- Los dos CV se actualizaron para usar el perfil Senior Software Developer y para distinguir la licenciatura de los estudios de Maestría.
 
 ## Recursos pendientes
 
-- Restaurar o reemplazar el CV en español.
-- Restaurar o reemplazar el CV en inglés.
-- Confirmar si alguna versión antigua del CV puede actualizarse sin inconsistencias.
 - Recuperar el proyecto interactivo Tetris si todavía forma parte del portafolio. Indicar archivo, URL o demostración disponible.
 - Incorporar recursos visuales de LUPA posteriormente: logo, capturas públicas, arquitectura propia o video breve.
 - Confirmar si existen imágenes o demos públicas de Tetris y otros proyectos personales.
 
 ## Fechas laborales pendientes de confirmar
 
-- Servifácil: posición oficial, fecha exacta de inicio y fecha exacta de cierre.
-- Zubale: posición o posiciones oficiales dentro de la empresa, incluyendo el período de Command Center si fue distinto.
-- Confirmar si el puesto actual en el portafolio de Zubale debía mostrar solo Mobile Engineer o incluir títulos adicionales.
-- Macropay: confirmar si "Ingeniera Mobile Senior" coincide con el título exacto utilizado en nómina o contratación.
+- Servifácil: fecha exacta de inicio y fecha exacta de cierre.
+- Zubale: fechas y alcance de cada posición, incluyendo el período de Command Center.
+- Los cargos publicados se expresan como funciones de desarrollo de software, de acuerdo con el perfil profesional confirmado.
 
 ## Formación pendiente
 

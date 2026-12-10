@@ -1,0 +1,187 @@
+{
+  "last_updated": "2026-12-09",
+  "profile": {
+    "name": "Laura Alfonso Contreras",
+    "professional_title": "Senior Software Developer",
+    "summary": "Licenciada en Informática con estudios de Maestría en Administración y Liderazgo. Desarrolladora de software con experiencia profesional en aplicaciones móviles, soluciones Android y React Native, integración de APIs, arquitectura de software, automatización y mantenimiento de productos digitales.",
+    "languages": {
+      "Spanish": "Nativo",
+      "English": "Básico (A1), actualmente en aprendizaje"
+    }
+  },
+  "education": [
+    {
+      "qualification": "Licenciatura en Informática",
+      "institution": null,
+      "dates": null
+    },
+    {
+      "qualification": "Estudios de Maestría en Administración y Liderazgo",
+      "completion_status": "No especificado en el portafolio",
+      "institution": null,
+      "dates": null
+    }
+  ],
+  "experience": [
+    {
+      "company": "Macropay",
+      "role": "Senior Software Developer",
+      "period": "Agosto de 2024 – noviembre de 2026",
+      "summary": "Desarrollo y mantenimiento de aplicaciones Android empresariales, con participación en Club Macropay, beneficios financieros, Apartadito, Macropay Chip, chat y Live Chat, notificaciones, tarjetas dinámicas, Android TV y publicación de versiones.",
+      "areas": [
+        "Funcionalidades de productos financieros, saldos, bonificaciones, depósitos, canjes y reglas de negocio.",
+        "Componentes reutilizables, autenticación, estados de interfaz y manejo de errores.",
+        "Integración con APIs REST, Remote Config, Infobip, Parse y Firebase.",
+        "Android TV, MQTT y administración remota de estados de dispositivos.",
+        "Migraciones de bases de datos, caché, integridad de datos, diagnóstico de incidencias y análisis de causa raíz.",
+        "Seguridad móvil, cifrado, JNI/C++, Snyk, Samsung Knox y Android Enterprise.",
+        "Pruebas, builds, APK/AAB, ambientes y publicación en tiendas."
+      ],
+      "technologies": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Android SDK",
+        "REST APIs",
+        "Room",
+        "Firebase",
+        "Parse",
+        "Infobip",
+        "MQTT",
+        "C++",
+        "JNI",
+        "Snyk",
+        "Android TV"
+      ]
+    },
+    {
+      "company": "Servifácil",
+      "role": "Desarrolladora de Software Sr.",
+      "period": "Octubre de 2023 – agosto de 2024",
+      "summary": "Desarrollo y mantenimiento de una aplicación móvil para Android e iOS con React Native; implementación de funcionalidades y promociones, optimización, diagnóstico de incidencias y participación en pruebas y publicación.",
+      "technologies": [
+        "React Native",
+        "Android Studio",
+        "Xcode",
+        "Google Play Store",
+        "Apple App Store"
+      ]
+    },
+    {
+      "company": "Zubale",
+      "role": "Desarrolladora de Software",
+      "period": "Julio de 2022 – julio de 2023",
+      "summary": "Desarrollo móvil con React Native y TypeScript, integración de funcionalidades frontend, herramientas de depuración, bots y automatización de tareas."
+    }
+  ],
+  "skills": {
+    "professional_experience": [
+      "Desarrollo y mantenimiento de software",
+      "Aplicaciones móviles Android",
+      "Desarrollo multiplataforma con React Native",
+      "Integración de APIs REST y servicios backend",
+      "Arquitectura de software: Clean Architecture, MVVM y diseño modular",
+      "Persistencia y bases de datos",
+      "Automatización, bots y herramientas internas",
+      "Pruebas, diagnóstico, análisis de causa raíz y confiabilidad",
+      "Seguridad móvil, cifrado y gestión de dependencias",
+      "Builds, control de versiones y publicación de aplicaciones"
+    ],
+    "programming_languages": [
+      "Kotlin",
+      "Java",
+      "C++",
+      "TypeScript",
+      "JavaScript"
+    ],
+    "integrations_and_data": [
+      "REST APIs",
+      "Retrofit",
+      "Firebase",
+      "Parse",
+      "Infobip",
+      "MQTT",
+      "Room",
+      "SQLite",
+      "MongoDB",
+      "PostgreSQL",
+      "Supabase"
+    ],
+    "web_training": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React",
+      "Redux",
+      "Django",
+      "Python"
+    ],
+    "architecture_and_delivery": [
+      "Clean Architecture",
+      "MVVM",
+      "Diseño modular",
+      "Hilt",
+      "Dagger",
+      "Coroutines",
+      "StateFlow",
+      "Git",
+      "GitHub",
+      "Gradle",
+      "Google Play Console",
+      "Postman",
+      "Crashlytics"
+    ]
+  },
+  "projects": [
+    {
+      "name": "Aplicaciones Android empresariales",
+      "type": "Experiencia profesional",
+      "status": "Desarrollos de empresas; detalles públicos limitados",
+      "summary": "Participación en funcionalidades, arquitectura, persistencia, notificaciones, integración de servicios, seguridad, confiabilidad y publicación.",
+      "public_link": null
+    },
+    {
+      "name": "LUPA",
+      "type": "Proyecto personal",
+      "status": "En desarrollo; no hay capturas ni publicación pública confirmada",
+      "summary": "Concepto de marketplace móvil con Kotlin, Compose, Clean Architecture, Hilt, Room y Supabase.",
+      "public_link": null
+    },
+    {
+      "name": "SEGUNDS",
+      "type": "Proyecto mencionado en el CV",
+      "status": "Estado y publicación pública no especificados",
+      "summary": "El CV describe autenticación, recuperación de contraseñas, deep links, Supabase y Room.",
+      "public_link": null
+    }
+  ],
+  "leadership_and_management": {
+    "education": "Estudios de Maestría en Administración y Liderazgo.",
+    "documented_practice": "El portafolio describe colaboración y comunicación con equipos de desarrollo, QA, backend e internos, además de tareas de automatización y seguimiento de procesos operativos. No especifica gestión directa de personas, un cargo formal de liderazgo, ni responsabilidad integral de gestión de proyectos.",
+    "career_interest": "Interés en oportunidades de liderazgo técnico y gestión de proyectos tecnológicos, sin presentarlos como responsabilidades laborales ya confirmadas."
+  },
+  "certifications_and_training": [
+    "Samsung Knox Professional",
+    "Samsung Knox Associate",
+    "Android Enterprise Professional",
+    "Android Enterprise Associate",
+    "Desarrollo Web Front-End — Laboratoria",
+    "React Native para iOS y Android",
+    "Python 3.x",
+    "Desarrollo backend web con Django",
+    "JavaScript, CSS, HTML, React/Redux, SQL y jQuery"
+  ],
+  "contact": {
+    "portfolio": "https://lauraac.github.io/PortafolioLau14/",
+    "resume_spanish": "https://lauraac.github.io/PortafolioLau14/assets/archivos/CV_ES_Laura.pdf",
+    "resume_english": "https://lauraac.github.io/PortafolioLau14/assets/archivos/CV_EU_Laura.pdf",
+    "linkedin": "https://www.linkedin.com/in/laura-alfonso-974689107/",
+    "github": "https://github.com/lauraac",
+    "email": "lauraac140231@gmail.com",
+    "alternate_email": "laura-a-c@hotmail.com",
+    "phone": "+52 55 3463 3490",
+    "contact_section": "https://lauraac.github.io/PortafolioLau14/#contacto",
+    "projects_section": "https://lauraac.github.io/PortafolioLau14/#proyectos",
+    "experience_section": "https://lauraac.github.io/PortafolioLau14/#experiencia",
+    "education_section": "https://lauraac.github.io/PortafolioLau14/#formacion"
+  }
+}

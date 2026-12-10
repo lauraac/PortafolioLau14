@@ -20,8 +20,8 @@ Visita http://localhost:8000
 - `assets/images/knox-associate.jpg`
 - `assets/images/android-enterprise-professional.jpg`
 - `assets/images/android-enterprise-associate.jpg`
-- `assets/cv/Laura_Alfonso_CV_ES.pdf`
-- `assets/cv/Laura_Alfonso_CV_EN.pdf`
+- `assets/archivos/CV_ES_Laura.pdf`: currículum actualizado en español.
+- `assets/archivos/CV_EU_Laura.pdf`: currículum actualizado en inglés.
 
 Los nombres deben coincidir exactamente. Si no tienes aún los archivos, sus espacios quedan reservados. No publiques datos privados ni materiales internos de empresas.
 
@@ -87,3 +87,7 @@ Sube `index.html`, `styles.css`, `script.js` y `assets/` a tu repositorio. Confi
 - Selector de idioma, menú móvil, links de CV y formulario.
 - Navegación con teclado y modo de movimiento reducido.
 - Prueba Lighthouse (rendimiento, accesibilidad y SEO).
+
+## Asistente conversacional de IA
+
+La integración, configuración de Cloudflare, instrucciones de pruebas locales y límites de privacidad se documentan en [AI_ASSISTANT_SETUP.md](./AI_ASSISTANT_SETUP.md). El Worker remoto y el portafolio publicado no se actualizaron.

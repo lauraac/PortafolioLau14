@@ -30,13 +30,13 @@ const context={document,Date,window:{matchMedia(){return {matches:false,addEvent
 assert.equal(document.documentElement.lang,'es');
 for(const node of nodes)if(node.dataset.i18n)assert.equal(node.textContent,t.es[node.dataset.i18n],`initial Spanish: ${node.dataset.i18n}`);
 for(const [key,value] of Object.entries({
-  pageTitle:'LAC | Ingeniera de software sénior',
-  heroTitle:'Ingeniera de software sénior',
-  engSoftwareTitle:'Ingeniería de software',
-  engTroubleTitle:'Diagnóstico y análisis de causa raíz',
-  casesTitle:'Casos prácticos de ingeniería',
+  pageTitle:'LAC | Senior Software Developer',
+  heroTitle:'Senior Software Developer',
+  specialtySoftwareTitle:'Desarrollo de software',
+  specialtyTroubleTitle:'Diagnóstico y análisis de causa raíz',
+  casesTitle:'Casos de desarrollo tecnológico',
   techLanguages:'Lenguajes de programación',
-  techMobile:'Ingeniería móvil',
+  techMobile:'Desarrollo móvil y multiplataforma',
   techArchitecture:'Arquitectura de software',
   techBackend:'Servicios e integraciones',
   techData:'Bases de datos y persistencia',
@@ -44,6 +44,16 @@ for(const [key,value] of Object.entries({
   techRelease:'Compilación y gestión de versiones',
   techAI:'Inteligencia artificial y automatización',
 }))assert.equal(t.es[key],value,`Spanish title: ${key}`);
+assert.equal(t.es.heroEyebrow,'DESARROLLO DE SOFTWARE · ARQUITECTURA · INNOVACIÓN TECNOLÓGICA');
+assert.equal(t.es.heroSummary,'Desarrollo soluciones tecnológicas escalables, seguras y eficientes, combinando experiencia técnica, arquitectura de software, integración de sistemas, automatización y liderazgo.');
+assert.ok(t.es.aboutIdentity.includes('licenciada en Informática'));
+assert.ok(t.es.aboutIdentity.includes('estudios de Maestría en Administración y Liderazgo'));
+assert.ok(t.es.techWeb.includes('formación'));
+for(const lang of ['es','en']) {
+  const prohibited = /\b(?:ingenier[oa]|ingenier[ií]a|engineer(?:ing)?)\b/i;
+  for(const [key,value] of Object.entries(t[lang]))assert.doesNotMatch(value,prohibited,`${lang}.${key}`);
+  assert.equal(t[lang].pageTitle.includes('Senior Software Developer'),true);
+}
 for(const lang of ['es','en','es']){
   vm.runInContext(`setLanguage('${lang}')`,context);
   assert.equal(document.documentElement.lang,lang);assert.equal(document.title,t[lang].pageTitle);
@@ -76,4 +86,10 @@ assert.ok(!js.includes('FORM_ENDPOINT'));
 assert.equal((html.match(/class="value-card"/g)||[]).length,4);
 assert.equal((html.match(/class="cert"/g)||[]).length,14);
 assert.equal((html.match(/\bdownload\b/g)||[]).length,0);
-console.log('PASS: Spanish initial language; translated headings; ES/EN/ES text, alt, aria-label, metadata, document title; AJAX form action and fields, email/phone links; working Spanish and English CV links; dictionary parity and no duplicates; Mexico image; preserved certificates and cards.');
+for(const filename of ['assets/archivos/CV_ES_Laura.pdf','assets/archivos/CV_EU_Laura.pdf']) {
+  const resume=fs.readFileSync(filename).toString('latin1');
+  assert.doesNotMatch(resume,/\b(?:ingenier[oa]|ingenier[ií]a|engineer(?:ing)?)\b/i,filename);
+}
+assert.equal((html.match(/data-i18n="navSpecialties"/g)||[]).length,1);
+assert.ok(html.includes('content="Laura Alfonso Contreras | Senior Software Developer" data-i18n-content="ogTitle"'));
+console.log('PASS: Spanish initial language; bilingual headings, profile and SEO metadata; ES/EN/ES text, alt, aria-label and document title; non-engineering titles in both resumes; AJAX form, contact links, CV links, dictionary parity and no duplicates; preserved sections, certificates and cards.');
