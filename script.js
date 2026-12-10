@@ -239,6 +239,10 @@ const translations = {
     "aiItem2": "Generación y revisión de pruebas",
     "aiItem3": "Refactorización y documentación técnica",
     "aiItem4": "Evaluación de alternativas y automatización de tareas",
+    "aiVideoLabel": "Video de presentación de Laura AI",
+    "aiVideoPlay": "Reproducir video con sonido",
+    "aiVideoAutoplayBlocked": "El navegador bloqueó la reproducción automática. Pulsa el botón para escuchar el video.",
+    "aiVideoUnavailable": "No se pudo reproducir el video. Comprueba tu conexión e inténtalo con los controles.",
     "lupaEyebrow": "PROYECTO PERSONAL · EN DESARROLLO",
     "lupaText": "Mercado en línea móvil personal actualmente en desarrollo. El concepto incluye autenticación, exploración de productos, arquitectura modular y persistencia local.",
     "lupaStatus": "Estado: concepto y desarrollo activo. Capturas y publicación no disponibles públicamente.",
@@ -488,6 +492,10 @@ const translations = {
     "aiItem2": "Test generation and review",
     "aiItem3": "Refactoring and technical documentation",
     "aiItem4": "Alternative evaluation and task automation",
+    "aiVideoLabel": "Laura AI introduction video",
+    "aiVideoPlay": "Play video with sound",
+    "aiVideoAutoplayBlocked": "Your browser blocked autoplay. Select the button to hear the video.",
+    "aiVideoUnavailable": "The video could not be played. Check your connection and try the player controls.",
     "lupaEyebrow": "PERSONAL PROJECT · IN DEVELOPMENT",
     "lupaText": "Personal mobile marketplace currently in development. The concept includes authentication, product discovery, modular architecture, and local persistence.",
     "lupaStatus": "Status: active concept and development. Screenshots and store publication are not publicly available.",
@@ -732,6 +740,58 @@ if (projectReleaseVideo && typeof IntersectionObserver !== 'undefined') {
   }, { threshold: [0, 0.5] });
   projectVideoObserver.observe(projectReleaseVideo);
   document.addEventListener('visibilitychange', updateProjectVideoPlayback);
+}
+
+const aiIntroVideo = document.querySelector('#ai-intro-video');
+const aiVideoPlayButton = document.querySelector('#ai-video-play');
+const aiVideoStatus = document.querySelector('#ai-video-status');
+if (
+  aiIntroVideo &&
+  aiVideoPlayButton &&
+  aiVideoStatus &&
+  typeof IntersectionObserver !== 'undefined'
+) {
+  let aiVideoIsVisible = false;
+  const videoMessages = () => translations[currentLanguage];
+  const showVideoPlaybackError = (error) => {
+    if (error && error.name === 'AbortError') return;
+    if (error && error.name === 'NotAllowedError') {
+      aiVideoPlayButton.hidden = false;
+      aiVideoStatus.textContent = videoMessages().aiVideoAutoplayBlocked;
+      return;
+    }
+    aiVideoStatus.textContent = videoMessages().aiVideoUnavailable;
+  };
+  const playAiVideoWhenVisible = () => {
+    if (!aiVideoIsVisible || document.visibilityState !== 'visible') {
+      aiIntroVideo.pause();
+      return;
+    }
+    const playback = aiIntroVideo.play();
+    if (playback && typeof playback.then === 'function') {
+      playback.then(() => {
+        aiVideoPlayButton.hidden = true;
+        aiVideoStatus.textContent = '';
+      }).catch(showVideoPlaybackError);
+    }
+  };
+  const aiVideoObserver = new IntersectionObserver((entries) => {
+    aiVideoIsVisible = entries.some(
+      (entry) => entry.isIntersecting && entry.intersectionRatio >= 0.5
+    );
+    playAiVideoWhenVisible();
+  }, { threshold: [0, 0.5] });
+  aiVideoObserver.observe(aiIntroVideo);
+  aiVideoPlayButton.addEventListener('click', () => {
+    const playback = aiIntroVideo.play();
+    if (playback && typeof playback.then === 'function') {
+      playback.then(() => {
+        aiVideoPlayButton.hidden = true;
+        aiVideoStatus.textContent = '';
+      }).catch(showVideoPlaybackError);
+    }
+  });
+  document.addEventListener('visibilitychange', playAiVideoWhenVisible);
 }
 
 setLanguage("es");

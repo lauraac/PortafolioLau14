@@ -292,9 +292,21 @@
             <ul class="ai-list"><li data-i18n="aiItem1">Análisis de errores e incidentes</li><li data-i18n="aiItem2">Generación y revisión de pruebas</li><li data-i18n="aiItem3">Refactorización y documentación técnica</li><li data-i18n="aiItem4">Evaluación de alternativas y automatización de tareas</li></ul>
           </div>
           <div class="hologram-panel">
-            <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
-              <source src="assets/video/ia.mp4" type="video/mp4" />
+            <video
+              id="ai-intro-video"
+              controls
+              playsinline
+              preload="metadata"
+              aria-label="Video de presentación de Laura AI"
+              data-i18n-aria-label="aiVideoLabel"
+              aria-describedby="ai-video-status"
+            >
+              <source src="assets/video/lauraIAFinal.mp4" type="video/mp4" />
             </video>
+            <button class="ai-video-play" id="ai-video-play" type="button" data-i18n="aiVideoPlay" hidden>
+              Reproducir video con sonido
+            </button>
+            <p class="sr-only" id="ai-video-status" role="status" aria-live="polite"></p>
           </div>
         </div>
       </section>
