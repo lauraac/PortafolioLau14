@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-09",
+  "last_updated": "2026-12-10",
   "profile": {
     "name": "Laura Alfonso Contreras",
     "professional_title": "Senior Software Developer",
@@ -33,9 +33,11 @@
         "Componentes reutilizables, autenticación, estados de interfaz y manejo de errores.",
         "Integración con APIs REST, Remote Config, Infobip, Parse y Firebase.",
         "Android TV, MQTT y administración remota de estados de dispositivos.",
-        "Migraciones de bases de datos, caché, integridad de datos, diagnóstico de incidencias y análisis de causa raíz.",
-        "Seguridad móvil, cifrado, JNI/C++, Snyk, Samsung Knox y Android Enterprise.",
-        "Pruebas, builds, APK/AAB, ambientes y publicación en tiendas."
+        "Persistencia local con Room y SQLite, caché, integridad de datos, migraciones y compatibilidad entre versiones de la aplicación.",
+        "Diagnóstico de conectividad móvil y manejo de errores cuando el dispositivo pierde conexión; uso de persistencia local cuando corresponde al flujo de la aplicación. Los detalles de sincronización de cada producto no están especificados.",
+        "Pruebas unitarias, instrumentadas, de integración y regresión; reproducción de escenarios, análisis de logs y causa raíz.",
+        "Seguridad móvil, análisis y seguimiento de vulnerabilidades de dependencias con Snyk, cifrado, JNI/C++, Samsung Knox y Android Enterprise.",
+        "Gestión de versiones y builds, APK/AAB, ambientes de desarrollo, QA, UAT y producción, y participación en publicaciones de aplicaciones."
       ],
       "technologies": [
         "Kotlin",
@@ -51,19 +53,33 @@
         "JNI",
         "Snyk",
         "Android TV"
+      ],
+      "delivery_and_quality": [
+        "Persistencia local con Room y SQLite",
+        "Caché, migraciones y compatibilidad de datos entre versiones",
+        "Diagnóstico de conectividad, manejo de errores y escenarios sin conexión",
+        "Pruebas unitarias, instrumentadas, de integración y regresión",
+        "Snyk y revisión de vulnerabilidades de dependencias",
+        "Gestión de versiones, APK/AAB, ambientes y publicaciones"
       ]
     },
     {
       "company": "Servifácil",
       "role": "Desarrolladora de Software Sr.",
       "period": "Octubre de 2023 – agosto de 2024",
-      "summary": "Desarrollo y mantenimiento de una aplicación móvil para Android e iOS con React Native; implementación de funcionalidades y promociones, optimización, diagnóstico de incidencias y participación en pruebas y publicación.",
+      "summary": "Desarrollo y mantenimiento de una aplicación móvil para Android e iOS con React Native; implementación de funcionalidades y promociones, optimización, diagnóstico de incidencias, participación en pruebas y gestión del ciclo de publicación en Google Play Store y Apple App Store.",
       "technologies": [
         "React Native",
         "Android Studio",
         "Xcode",
         "Google Play Store",
         "Apple App Store"
+      ],
+      "delivery_and_quality": [
+        "Pruebas y diagnóstico de incidencias",
+        "Gestión del ciclo de vida y actualizaciones de la aplicación",
+        "Compatibilidad entre dispositivos y versiones móviles",
+        "Participación en publicaciones en Google Play Store y Apple App Store"
       ]
     },
     {
@@ -80,11 +96,13 @@
       "Desarrollo multiplataforma con React Native",
       "Integración de APIs REST y servicios backend",
       "Arquitectura de software: Clean Architecture, MVVM y diseño modular",
-      "Persistencia y bases de datos",
+      "Persistencia local con Room y SQLite, caché y migraciones de bases de datos",
+      "Diagnóstico de conectividad móvil, errores y escenarios sin conexión",
       "Automatización, bots y herramientas internas",
-      "Pruebas, diagnóstico, análisis de causa raíz y confiabilidad",
-      "Seguridad móvil, cifrado y gestión de dependencias",
-      "Builds, control de versiones y publicación de aplicaciones"
+      "Pruebas unitarias, instrumentadas, de integración y regresión; análisis de causa raíz",
+      "Seguridad móvil, cifrado, Snyk y revisión de vulnerabilidades de dependencias",
+      "Versionamiento de aplicaciones, builds, APK/AAB y preparación de publicaciones",
+      "Participación en publicaciones para Google Play Store y Apple App Store"
     ],
     "programming_languages": [
       "Kotlin",

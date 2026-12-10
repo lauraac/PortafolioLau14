@@ -176,6 +176,11 @@ test("valid chat uses the current free model, bounded context, server key, and a
   assert.match(harness.requestDetails.geminiBody.systemInstruction.parts[0].text, /at most 2–3 short sentences/);
   assert.match(harness.requestDetails.geminiBody.systemInstruction.parts[0].text, /Node\.js/);
   assert.match(harness.requestDetails.geminiBody.systemInstruction.parts[0].text, /no están especificados/i);
+  assert.match(harness.requestDetails.geminiBody.systemInstruction.parts[0].text, /Room y SQLite/);
+  assert.match(harness.requestDetails.geminiBody.systemInstruction.parts[0].text, /escenarios sin conexión/);
+  assert.match(harness.requestDetails.geminiBody.systemInstruction.parts[0].text, /Snyk/);
+  assert.match(harness.requestDetails.geminiBody.systemInstruction.parts[0].text, /Apple App Store/);
+  assert.match(harness.requestDetails.geminiBody.systemInstruction.parts[0].text, /Google Play Store/);
   assert.equal(JSON.stringify(payload).includes("test-gemini-secret"), false);
 });
 

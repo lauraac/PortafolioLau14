@@ -2,13 +2,13 @@
 
 ## Estado de esta entrega
 
-La integración está implementada en el repositorio, pero **no se ha modificado ni desplegado el Worker remoto, no se ha publicado el portafolio, y no se han enviado solicitudes a Gemini ni a Turnstile**. La interfaz permanecerá desactivada hasta configurar una sitekey pública de Turnstile. La configuración actual contiene solo un marcador, no una clave.
+La integración está desplegada en Cloudflare Workers y publicada en GitHub Pages. La configuración del frontend contiene la sitekey pública de Turnstile; las claves secretas permanecen como secretos del Worker. Las pruebas automatizadas se ejecutan sin solicitudes reales a Gemini.
 
 ## Archivos
 
 - `assistant.js`: interfaz bilingüe, historial temporal, indicador de generación, escritura progresiva, controles accesibles y renderizado de enlaces seguro.
 - `assistant-config.js`: URL pública del Worker y sitekey pública de Turnstile. No contiene secretos.
-- `assets/data/assistant-knowledge.json`: perfil factual editable; se consulta desde el Worker y se mantiene en caché por cinco minutos por instancia.
+- `assets/data/assistant-knowledge.json`: perfil factual editable, incluidos experiencia Android/iOS, Room/SQLite, persistencia local, conectividad, pruebas, Snyk, seguridad, control de versiones y publicaciones; se consulta desde el Worker y se mantiene en caché por cinco minutos por instancia.
 - `worker.js`: endpoint Gemini, validación de origen, Turnstile, rate limit, límites de entrada/salida, contexto acotado y respuestas de error.
 - `wrangler.jsonc`: configuración de despliegue existente con el binding de rate limit.
 - `verify-assistant-worker.cjs`: pruebas sin credenciales que simulan Gemini, Turnstile y el rate limiter.
