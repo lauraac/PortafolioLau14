@@ -125,7 +125,7 @@
     "tel:+525534633490"
   ]);
   const MAX_QUESTION_LENGTH = 1200;
-  const MAX_VISIBLE_REPLY = 1800;
+  const MAX_VISIBLE_REPLY = 700;
   let conversation = [];
   let sending = false;
   let captchaToken = "";

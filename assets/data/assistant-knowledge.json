@@ -154,6 +154,28 @@
       "public_link": null
     }
   ],
+  "additional_examples_shared_by_laura": [
+    {
+      "area": "Backend, portal e integración de notificaciones push",
+      "details": "Laura comparte que ha realizado desarrollo backend con Node.js, un portal y la conexión o integración de notificaciones push con Android.",
+      "context": "La relación laboral, periodo, alcance exacto y responsabilidades no están especificados; no atribuirlo a una empresa ni inventar detalles."
+    },
+    {
+      "area": "Aplicaciones personales",
+      "details": "Laura comparte que ha desarrollado aplicaciones personales.",
+      "context": "Los nombres, tecnologías y funcionalidades no están especificados aquí."
+    },
+    {
+      "area": "Asistente conversacional para su portafolio",
+      "details": "Integró Laura AI en este portafolio con Gemini y Cloudflare Workers para presentar su trayectoria profesional de forma interactiva.",
+      "context": "Proyecto personal de integración tecnológica; no presentarlo como empleo de backend o como experiencia laboral para terceros."
+    },
+    {
+      "area": "Invitaciones digitales",
+      "details": "Laura también crea invitaciones digitales y se describe como creativa e ingeniosa.",
+      "context": "No se han especificado tecnologías ni si corresponde a trabajo remunerado."
+    }
+  ],
   "leadership_and_management": {
     "education": "Estudios de Maestría en Administración y Liderazgo.",
     "documented_practice": "El portafolio describe colaboración y comunicación con equipos de desarrollo, QA, backend e internos, además de tareas de automatización y seguimiento de procesos operativos. No especifica gestión directa de personas, un cargo formal de liderazgo, ni responsabilidad integral de gestión de proyectos.",

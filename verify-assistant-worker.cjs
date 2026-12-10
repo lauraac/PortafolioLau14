@@ -172,8 +172,31 @@ test("valid chat uses the current free model, bounded context, server key, and a
   assert.match(harness.requestDetails.geminiBody.systemInstruction.parts[0].text, /Maestría en Administración y Liderazgo/);
   assert.match(harness.requestDetails.geminiBody.systemInstruction.parts[0].text, /do not invent/i);
   assert.equal(harness.requestDetails.geminiBody.contents[1].role, "model");
-  assert.equal(harness.requestDetails.geminiBody.generationConfig.maxOutputTokens, 520);
+  assert.equal(harness.requestDetails.geminiBody.generationConfig.maxOutputTokens, 180);
+  assert.match(harness.requestDetails.geminiBody.systemInstruction.parts[0].text, /at most 2–3 short sentences/);
+  assert.match(harness.requestDetails.geminiBody.systemInstruction.parts[0].text, /Node\.js/);
+  assert.match(harness.requestDetails.geminiBody.systemInstruction.parts[0].text, /no están especificados/i);
   assert.equal(JSON.stringify(payload).includes("test-gemini-secret"), false);
+});
+
+test("greetings get a short recruiting-focused response without using Gemini", async () => {
+  const spanish = createHarness();
+  const spanishResponse = await callChat(spanish, makeChatRequest([
+    { role: "user", content: "¡Hola!" }
+  ]));
+  assert.equal(spanishResponse.status, 200);
+  assert.deepEqual(await spanishResponse.json(), {
+    reply: "¡Hola! ¿Para qué puesto buscas a Laura? Puedo contarte sobre su experiencia, tecnologías, proyectos e integraciones."
+  });
+  assert.equal(spanish.calls.gemini, 0);
+
+  const english = createHarness();
+  const englishResponse = await callChat(english, makeChatRequest([
+    { role: "user", content: "Hello" }
+  ]));
+  assert.equal(englishResponse.status, 200);
+  assert.match((await englishResponse.json()).reply, /What role are you hiring for/);
+  assert.equal(english.calls.gemini, 0);
 });
 
 test("rejects malformed, oversized, too-long, misordered, and overlong conversations", async () => {
@@ -318,7 +341,7 @@ test("handles connection failure, missing secrets, missing knowledge, and caps m
 
   const longReply = createHarness({ geminiReply: "a".repeat(2_000) });
   const cappedReply = await callChat(longReply);
-  assert.equal((await cappedReply.json()).reply.length, 1_800);
+  assert.equal((await cappedReply.json()).reply.length, 700);
 });
 
 test("local test mode accepts only Turnstile test hostname and omits unavailable action claims", async () => {

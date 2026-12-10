@@ -106,7 +106,7 @@ Para comprobar la interfaz junto a un Worker local, usa exclusivamente una confi
 - CORS usa una lista exacta de orígenes permitidos; el endpoint rechaza llamadas sin un origen permitido.
 - Turnstile se valida en el servidor con `siteverify`, se comprueban `hostname` y `action` en producción, y se exige un token nuevo por solicitud.
 - El binding `AI_RATE_LIMIT` es obligatorio y se aplica antes de invocar Turnstile o Gemini.
-- El Worker limita el cuerpo a 12 KB, cada mensaje a 1.200 caracteres, el historial a 7 mensajes y 6.000 caracteres, y la respuesta a 1.800 caracteres/520 tokens de salida.
+- El Worker limita el cuerpo a 12 KB, cada mensaje a 1.200 caracteres, el historial a 7 mensajes y 6.000 caracteres, y la respuesta a 700 caracteres/180 tokens de salida. Los saludos reciben una respuesta breve orientada a reclutamiento sin invocar Gemini.
 - El historial debe alternar los roles esperados; no se acepta que el navegador envíe instrucciones de sistema.
 - El Worker aplica patrones de rechazo para ataques de prompt comunes y un system instruction de alcance limitado. Estas son defensas en capas, no una garantía de que toda forma de prompt injection sea detectable.
 - El navegador renderiza la respuesta con nodos de texto. Solo convierte Markdown en enlaces si la URL coincide con una lista explícita de enlaces públicos; no inserta respuestas del modelo mediante `innerHTML`.
