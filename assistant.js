@@ -267,7 +267,7 @@
   function loadTurnstile() {
     const configResult = validConfig();
     if (!configResult.valid) {
-      input.disabled = true;
+      input.disabled = false;
       sendButton.disabled = true;
       setStatus(configResult.text, "info");
       return;
@@ -454,7 +454,7 @@
   });
 
   form.addEventListener("input", () => {
-    sendButton.disabled = sending || !input.value.trim();
+    sendButton.disabled = sending || !input.value.trim() || !validConfig().valid;
   });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
