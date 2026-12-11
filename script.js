@@ -742,11 +742,13 @@ if (projectReleaseVideo && typeof IntersectionObserver !== 'undefined') {
   document.addEventListener('visibilitychange', updateProjectVideoPlayback);
 }
 
+const aiIntroSection = document.querySelector('#ia');
 const aiIntroVideo = document.querySelector('#ai-intro-video');
 const aiVideoPlayButton = document.querySelector('#ai-video-play');
 const aiVideoStatus = document.querySelector('#ai-video-status');
 if (
   aiIntroVideo &&
+  aiIntroSection &&
   aiVideoPlayButton &&
   aiVideoStatus &&
   typeof IntersectionObserver !== 'undefined'
@@ -767,6 +769,7 @@ if (
       aiIntroVideo.pause();
       return;
     }
+    if (aiIntroVideo.ended) aiIntroVideo.currentTime = 0;
     const playback = aiIntroVideo.play();
     if (playback && typeof playback.then === 'function') {
       playback.then(() => {
@@ -777,11 +780,11 @@ if (
   };
   const aiVideoObserver = new IntersectionObserver((entries) => {
     aiVideoIsVisible = entries.some(
-      (entry) => entry.isIntersecting && entry.intersectionRatio >= 0.5
+      (entry) => entry.isIntersecting && entry.intersectionRatio >= 0.15
     );
     playAiVideoWhenVisible();
-  }, { threshold: [0, 0.5] });
-  aiVideoObserver.observe(aiIntroVideo);
+  }, { threshold: [0, 0.15] });
+  aiVideoObserver.observe(aiIntroSection);
   aiVideoPlayButton.addEventListener('click', () => {
     const playback = aiIntroVideo.play();
     if (playback && typeof playback.then === 'function') {

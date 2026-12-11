@@ -23,22 +23,20 @@
       reset: "Reiniciar conversación",
       minimize: "Minimizar conversación",
       close: "Cerrar asistente",
-      welcome: "¡Hola! Soy Laura AI, tu asistente profesional. Pregúntame sobre la experiencia, formación, proyectos o tecnologías de Laura.",
-      suggestionIntro: "Puedes empezar con una de estas preguntas:",
-      privacy: "No compartas datos personales ni información confidencial. El nivel gratuito de Gemini puede utilizar las solicitudes para mejorar sus productos.",
+      welcome: "Hola, soy Laura Alfonso. Puedes preguntarme sobre mi trayectoria, experiencia, tecnologías o proyectos.",
+      suggestionIntro: "Puedes empezar con:",
       inputLabel: "Escribe una pregunta",
       inputPlaceholder: "Escribe tu pregunta…",
       send: "Enviar pregunta",
-      powered: "Respuestas generadas con IA a partir de información profesional pública.",
       captchaLabel: "Verificación de seguridad",
       suggestions: [
-        "Experiencia profesional",
-        "Technologies",
-        "Formación académica"
+        "Experiencia",
+        "Tecnologías",
+        "Formación"
       ],
       questions: [
         "¿Cuál es la experiencia profesional de Laura?",
-        "What technologies has Laura worked with?",
+        "¿Qué tecnologías ha utilizado Laura?",
         "¿Qué formación académica tiene Laura?"
       ],
       configure: "El asistente necesita configurar una clave pública de Turnstile para activarse. No pegues aquí una clave secreta.",
@@ -69,16 +67,14 @@
       reset: "Restart conversation",
       minimize: "Minimize conversation",
       close: "Close assistant",
-      welcome: "Hello! I’m Laura AI, your professional assistant. Ask me about Laura’s experience, education, projects, or technologies.",
-      suggestionIntro: "You can start with one of these questions:",
-      privacy: "Do not share personal or confidential information. Gemini’s free tier may use prompts to improve its products.",
+      welcome: "Hi, I’m Laura Alfonso. Ask me about my professional background, experience, technologies, or projects.",
+      suggestionIntro: "You can start with:",
       inputLabel: "Write a question",
       inputPlaceholder: "Write your question…",
       send: "Send question",
-      powered: "AI-generated answers based on public professional information.",
       captchaLabel: "Security verification",
       suggestions: [
-        "Work experience",
+        "Experience",
         "Technologies",
         "Education"
       ],

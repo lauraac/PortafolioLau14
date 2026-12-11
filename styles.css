@@ -1100,14 +1100,6 @@ h3 {
   padding: 8px 14px;
 }
 .laura-ai-status[data-state="info"] { color: #c9b3ff; }
-.laura-ai-privacy {
-  flex: 0 0 auto;
-  margin: 0;
-  padding: 8px 14px 0;
-  color: #b6bdcc;
-  font-size: 0.68rem;
-  line-height: 1.4;
-}
 .laura-ai-captcha {
   flex: 0 0 auto;
   min-height: 0;
@@ -1170,15 +1162,6 @@ h3 {
 .laura-ai-send:disabled {
   cursor: not-allowed;
   opacity: 0.48;
-}
-.laura-ai-footnote {
-  flex: 0 0 auto;
-  margin: 7px 0 0;
-  padding: 0 14px 10px;
-  color: #909bad;
-  font-size: 0.66rem;
-  line-height: 1.4;
-  text-align: center;
 }
 @keyframes laura-ai-enter {
   from { opacity: 0; transform: translateY(10px) scale(0.985); }
