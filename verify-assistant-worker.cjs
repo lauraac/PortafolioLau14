@@ -54,7 +54,7 @@ function createHarness(options = {}) {
         requestDetails.geminiHeaders = new Headers(init.headers);
         requestDetails.geminiBody = JSON.parse(init.body);
         if (options.geminiNetworkError) throw new Error("offline");
-        const text = options.geminiReply ?? "Laura es Senior Software Developer. [CV en español](https://lauraac.github.io/PortafolioLau14/assets/archivos/CV_ES_Laura.pdf)";
+        const text = options.geminiReply ?? "Laura es Senior Software Developer. Puedes solicitar el análisis de una vacante desde el asistente.";
         return Response.json(options.geminiResponse || {
           candidates: [{
             finishReason: "STOP",
@@ -218,12 +218,12 @@ test("rejects malformed, oversized, too-long, misordered, and overlong conversat
   assert.equal(malformed.status, 400);
 
   const tooLarge = await callChat(createHarness(), makeChatRequest(undefined, {
-    body: JSON.stringify({ messages: [{ role: "user", content: "x".repeat(13_000) }] })
+    body: JSON.stringify({ messages: [{ role: "user", content: "x".repeat(21_000) }] })
   }));
   assert.equal(tooLarge.status, 413);
 
   const tooLong = await callChat(createHarness(), makeChatRequest([
-    { role: "user", content: "x".repeat(1_201) }
+    { role: "user", content: "x".repeat(6_001) }
   ]));
   assert.equal(tooLong.status, 400);
 
@@ -243,7 +243,7 @@ test("rejects malformed, oversized, too-long, misordered, and overlong conversat
   const tooMuchContext = await callChat(createHarness(), makeChatRequest(
     Array.from({ length: 7 }, (_, index) => ({
       role: index % 2 === 0 ? "user" : "assistant",
-      content: "x".repeat(1_000)
+      content: "x".repeat(2_700)
     }))
   ));
   assert.equal(tooMuchContext.status, 400);

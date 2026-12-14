@@ -20,8 +20,7 @@ Visita http://localhost:8000
 - `assets/images/knox-associate.jpg`
 - `assets/images/android-enterprise-professional.jpg`
 - `assets/images/android-enterprise-associate.jpg`
-- `assets/archivos/CV_ES_Laura.pdf`: currículum actualizado en español.
-- `assets/archivos/CV_EU_Laura.pdf`: currículum actualizado en inglés.
+- Los CV ya no son archivos estáticos: el asistente genera y descarga un PDF personalizado desde el navegador.
 
 Los nombres deben coincidir exactamente. Si no tienes aún los archivos, sus espacios quedan reservados. No publiques datos privados ni materiales internos de empresas.
 

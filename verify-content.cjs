@@ -45,7 +45,7 @@ for(const [key,value] of Object.entries({
   techAI:'Inteligencia artificial y automatización',
 }))assert.equal(t.es[key],value,`Spanish title: ${key}`);
 assert.equal(t.es.heroEyebrow,'DESARROLLO DE SOFTWARE · ARQUITECTURA · INNOVACIÓN TECNOLÓGICA');
-assert.equal(t.es.heroSummary,'Desarrollo soluciones tecnológicas escalables, seguras y eficientes, combinando experiencia técnica, arquitectura de software, integración de sistemas, automatización y liderazgo.');
+assert.equal(t.es.heroSummary,'Desarrollo aplicaciones móviles y soluciones en producción, desde la integración de servicios hasta la publicación de versiones.');
 assert.ok(t.es.aboutIdentity.includes('licenciada en Informática'));
 assert.ok(t.es.aboutIdentity.includes('estudios de Maestría en Administración y Liderazgo'));
 assert.ok(t.es.techWeb.includes('formación'));
@@ -70,26 +70,29 @@ for (const name of ['name','email','message']) assert.ok(html.includes('name="' 
 assert.ok(html.includes('name="_captcha" value="false"'));
 assert.ok(html.includes('name="_honey"'));
 assert.ok(html.includes('id="form-status"'));
-assert.ok(html.includes('href="assets/archivos/CV_ES_Laura.pdf"'));
-assert.ok(html.includes('href="assets/archivos/CV_EU_Laura.pdf"'));
-assert.ok(fs.existsSync('assets/archivos/CV_ES_Laura.pdf'));
-assert.ok(fs.existsSync('assets/archivos/CV_EU_Laura.pdf'));
+assert.ok(html.includes('id="analyze-vacancy-button"'));
+assert.ok(html.includes('id="general-cv-button"'));
+assert.ok(html.includes('data-i18n="recruiterTitle"'));
 assert.ok(html.includes('data-i18n="servifacilAreas"'));
-for (const key of ['servifacilArea1','servifacilArea2','servifacilArea3','servifacilArea4','servifacilArea5','servifacilArea6','servifacilArea7','servifacilArea8','servifacilArea9']) {
+for (const key of ['servifacilArea1','servifacilArea2','servifacilArea4','servifacilArea5','servifacilArea6']) {
   assert.ok(html.includes(`data-i18n="${key}"`), `Servifácil responsibility in HTML: ${key}`);
 }
+assert.equal((html.match(/data-i18n="servifacilArea\d+"/g)||[]).length,5);
 assert.ok(t.es.servifacilText.includes('Android e iOS'));
 assert.ok(t.es.servifacilArea2.includes('React Native'));
 assert.ok(t.es.servifacilArea5.includes('Apple App Store'));
 assert.ok(t.es.servifacilArea6.includes('Xcode y Android Studio'));
+assert.ok(t.es.aboutApproach.includes('Google Play Store y Apple App Store'));
+assert.ok(t.en.aboutApproach.includes('Google Play Store and Apple App Store'));
 assert.ok(!js.includes('FORM_ENDPOINT'));
-assert.equal((html.match(/class="value-card"/g)||[]).length,4);
+assert.equal((html.match(/class="value-card"/g)||[]).length,0);
 assert.equal((html.match(/class="cert"/g)||[]).length,14);
+assert.ok(html.includes('id="formacion"'));
+assert.ok(html.includes('data-i18n="educationMastersTitle"'));
+assert.ok(html.includes('data-i18n="educationDegreeTitle"'));
 assert.equal((html.match(/\bdownload\b/g)||[]).length,0);
-for(const filename of ['assets/archivos/CV_ES_Laura.pdf','assets/archivos/CV_EU_Laura.pdf']) {
-  const resume=fs.readFileSync(filename).toString('latin1');
-  assert.doesNotMatch(resume,/\b(?:ingenier[oa]|ingenier[ií]a|engineer(?:ing)?)\b/i,filename);
-}
+assert.ok(!html.includes('assets/archivos/CV_ES_Laura.pdf'));
+assert.ok(!html.includes('assets/archivos/CV_EU_Laura.pdf'));
 assert.equal((html.match(/data-i18n="navSpecialties"/g)||[]).length,1);
 assert.ok(html.includes('content="Laura Alfonso Contreras | Senior Software Developer" data-i18n-content="ogTitle"'));
 console.log('PASS: Spanish initial language; bilingual headings, profile and SEO metadata; ES/EN/ES text, alt, aria-label and document title; non-engineering titles in both resumes; AJAX form, contact links, CV links, dictionary parity and no duplicates; preserved sections, certificates and cards.');

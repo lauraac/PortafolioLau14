@@ -1175,6 +1175,32 @@ h3 {
   0%, 60%, 100% { opacity: 0.45; transform: translateY(0); }
   30% { opacity: 1; transform: translateY(-4px); }
 }
+.laura-ai-analysis {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #bd91ff55;
+  border-radius: 12px;
+  background: #0e131a66;
+  line-height: 1.45;
+}
+.laura-ai-analysis p { margin: 0 0 8px; }
+.laura-ai-analysis-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.laura-ai-analysis-actions button,
+.laura-ai-analysis-actions a {
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #00d9ff66;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #ff05711f, #00d9ff18);
+  color: #fff;
+  font-size: 0.78rem;
+  text-decoration: none;
+}
 @media (max-width: 480px) {
   .laura-ai {
     right: max(12px, env(safe-area-inset-right));

@@ -3,6 +3,12 @@
   "profile": {
     "name": "Laura Alfonso Contreras",
     "professional_title": "Senior Software Developer",
+    "location": "Mérida, Yucatán, México",
+    "availability": "Disponible inmediatamente",
+    "email": "lauraac140231@gmail.com",
+    "alternate_email": "laura-a-c@hotmail.com",
+    "phone": "+52 55 3463 3490",
+    "salary_policy": "Abierta a negociación según responsabilidades, prestaciones y condiciones. No proporcionar expectativas salariales automáticamente.",
     "summary": "Licenciada en Informática con estudios de Maestría en Administración y Liderazgo. Desarrolladora de software con experiencia profesional en aplicaciones móviles, soluciones Android y React Native, integración de APIs, arquitectura de software, automatización y mantenimiento de productos digitales.",
     "languages": {
       "Spanish": "Nativo",
@@ -52,7 +58,15 @@
         "C++",
         "JNI",
         "Snyk",
-        "Android TV"
+        "Android TV",
+        "Hilt",
+        "Dagger",
+        "Clean Architecture",
+        "MVVM",
+        "Node.js",
+        "JavaScript",
+        "Angular",
+        "TypeScript"
       ],
       "delivery_and_quality": [
         "Persistencia local con Room y SQLite",
@@ -70,6 +84,8 @@
       "summary": "Desarrollo y mantenimiento de una aplicación móvil para Android e iOS con React Native; implementación de funcionalidades y promociones, optimización, diagnóstico de incidencias, participación en pruebas y gestión del ciclo de publicación en Google Play Store y Apple App Store.",
       "technologies": [
         "React Native",
+        "JavaScript",
+        "TypeScript",
         "Android Studio",
         "Xcode",
         "Google Play Store",
@@ -86,7 +102,8 @@
       "company": "Zubale",
       "role": "Desarrolladora de Software",
       "period": "Julio de 2022 – julio de 2023",
-      "summary": "Desarrollo móvil con React Native y TypeScript, integración de funcionalidades frontend, herramientas de depuración, bots y automatización de tareas."
+      "summary": "Desarrollo móvil con React Native y TypeScript, integración de funcionalidades frontend, herramientas de depuración, bots y automatización de tareas.",
+      "technologies": ["React Native", "JavaScript", "TypeScript", "Python", "Django", "Docker", "Slack", "Firebase", "REST APIs"]
     }
   ],
   "skills": {
@@ -149,6 +166,8 @@
       "Crashlytics"
     ]
   },
+  "certifications": ["Samsung Knox Professional", "Samsung Knox Associate", "Formación profesional en desarrollo Android", "Laboratoria"],
+  "interests": ["Desarrollo de software", "Frontend", "Backend", "Desarrollo móvil", "Automatización", "Integraciones", "Liderazgo tecnológico"],
   "projects": [
     {
       "name": "Aplicaciones Android empresariales",
@@ -212,8 +231,6 @@
   ],
   "contact": {
     "portfolio": "https://lauraac.github.io/PortafolioLau14/",
-    "resume_spanish": "https://lauraac.github.io/PortafolioLau14/assets/archivos/CV_ES_Laura.pdf",
-    "resume_english": "https://lauraac.github.io/PortafolioLau14/assets/archivos/CV_EU_Laura.pdf",
     "linkedin": "https://www.linkedin.com/in/laura-alfonso-974689107/",
     "github": "https://github.com/lauraac",
     "email": "lauraac140231@gmail.com",
