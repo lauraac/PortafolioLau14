@@ -21,6 +21,7 @@ Visita http://localhost:8000
 - `assets/images/android-enterprise-professional.jpg`
 - `assets/images/android-enterprise-associate.jpg`
 - Los CV ya no son archivos estáticos: el asistente genera y descarga un PDF personalizado desde el navegador.
+- El perfil destaca el proceso de QA, seguridad con Snyk y liberación de versiones en Google Play Console, Google Play Store y Apple App Store.
 
 Los nombres deben coincidir exactamente. Si no tienes aún los archivos, sus espacios quedan reservados. No publiques datos privados ni materiales internos de empresas.
 

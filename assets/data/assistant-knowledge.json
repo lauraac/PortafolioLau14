@@ -42,8 +42,9 @@
         "Persistencia local con Room y SQLite, caché, integridad de datos, migraciones y compatibilidad entre versiones de la aplicación.",
         "Diagnóstico de conectividad móvil y manejo de errores cuando el dispositivo pierde conexión; uso de persistencia local cuando corresponde al flujo de la aplicación. Los detalles de sincronización de cada producto no están especificados.",
         "Pruebas unitarias, instrumentadas, de integración y regresión; reproducción de escenarios, análisis de logs y causa raíz.",
-        "Seguridad móvil, análisis y seguimiento de vulnerabilidades de dependencias con Snyk, cifrado, JNI/C++, Samsung Knox y Android Enterprise.",
-        "Gestión de versiones y builds, APK/AAB, ambientes de desarrollo, QA, UAT y producción, y participación en publicaciones de aplicaciones."
+        "Seguridad móvil, pruebas de testing y testing de seguridad, análisis y seguimiento de vulnerabilidades de dependencias con Snyk, cifrado, JNI/C++, Samsung Knox y Android Enterprise.",
+        "Proceso de entrega por etapas: revisión arquitectónica, elaboración y aprobación del DDA, definición de tiempos de entrega, pruebas por QA, generación de compilados según el ambiente, escaneo de Snyk y revisión de ciberseguridad, y liberación a productivo.",
+        "Gestión de versiones y builds, APK/AAB, ambientes de desarrollo, QA, UAT y producción, publicación en Google Play Console y liberación de versiones a productivo."
       ],
       "technologies": [
         "Kotlin",
@@ -69,19 +70,22 @@
         "TypeScript"
       ],
       "delivery_and_quality": [
+        "Pruebas unitarias, funcionales, instrumentadas, de integración y regresión",
+        "Pruebas de testing de seguridad y análisis de vulnerabilidades con Snyk",
+        "Proceso de entrega: revisión del arquitecto, DDA, tiempos de entrega y aprobación para desarrollo",
+        "Generación de compilados para ambientes de QA, desarrollo y producción según la versión",
+        "Entregas a QA, escaneo posterior por Snyk y ciberseguridad, y liberación a producción",
+        "Publicación y liberación de versiones en Google Play Console y Google Play Store",
         "Persistencia local con Room y SQLite",
         "Caché, migraciones y compatibilidad de datos entre versiones",
-        "Diagnóstico de conectividad, manejo de errores y escenarios sin conexión",
-        "Pruebas unitarias, instrumentadas, de integración y regresión",
-        "Snyk y revisión de vulnerabilidades de dependencias",
-        "Gestión de versiones, APK/AAB, ambientes y publicaciones"
+        "Diagnóstico de conectividad, manejo de errores y escenarios sin conexión"
       ]
     },
     {
       "company": "Servifácil",
       "role": "Desarrolladora de Software Sr.",
       "period": "Octubre de 2023 – agosto de 2024",
-      "summary": "Desarrollo y mantenimiento de una aplicación móvil para Android e iOS con React Native; implementación de funcionalidades y promociones, optimización, diagnóstico de incidencias, participación en pruebas y gestión del ciclo de publicación en Google Play Store y Apple App Store.",
+      "summary": "Desarrollo y mantenimiento de una aplicación móvil para Android e iOS con React Native; implementación de funcionalidades y promociones, optimización, diagnóstico de incidencias, participación en pruebas y liberación de versiones a Google Play Store y Apple App Store.",
       "technologies": [
         "React Native",
         "JavaScript",
@@ -95,7 +99,10 @@
         "Pruebas y diagnóstico de incidencias",
         "Gestión del ciclo de vida y actualizaciones de la aplicación",
         "Compatibilidad entre dispositivos y versiones móviles",
-        "Participación en publicaciones en Google Play Store y Apple App Store"
+        "Compilación y depuración en Android Studio y Xcode",
+        "Preparación y liberación de versiones a Google Play Store",
+        "Preparación y subida de versiones a Apple App Store",
+        "Gestión de publicaciones y actualizaciones en ambas tiendas móviles"
       ]
     },
     {

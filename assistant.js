@@ -361,7 +361,13 @@
 
   function isVacancyRequest(text) {
     const value = text.toLowerCase();
-    return /vacante|puesto|job description|hiring|reclut|required|requisitos|buscar|busco|necesito|angular|python|django|node\.js|android senior|react native|ios|tech lead|full stack|desarrollador|developer/.test(value);
+    const hasJobContext = /vacante|puesto|job description|hiring|reclut|required|requisitos|busco|necesito|contrat|candidate|position|rol para|role for|experience needed|experiencia requerida/.test(value);
+    return hasJobContext;
+  }
+
+  function isSpecificExperienceQuestion(text) {
+    const value = text.toLowerCase();
+    return /¿?laura (tiene|ha trabajado|cuenta|usa|maneja)|does laura|what is laura|has laura|experiencia (con|en)|experience (with|in)|qué tecnologías|what technologies|proyecto|project|habilidades técnicas|technical skills/.test(value);
   }
 
   function titleCase(value) {
@@ -383,65 +389,90 @@
     const chunks = [];
     let chunk = [];
     lines.forEach((line) => {
-      if (chunk.length >= 48) { chunks.push(chunk); chunk = []; }
-      chunk.push(line);
+      const clean = safePdfText(line);
+      const wrapped = clean.match(/.{1,88}(?:\s|$)|.{1,88}/g) || [""];
+      wrapped.forEach((part) => {
+        if (chunk.length >= 48) { chunks.push(chunk); chunk = []; }
+        chunk.push(part.trimEnd());
+      });
     });
-    if (chunk.length) chunks.push(chunk);
+    if (!chunks.length || chunk.length) chunks.push(chunk);
 
-    const all = [];
-    all.push("<< /Type /Catalog /Pages 2 0 R >>");
-    all.push("PAGE_PLACEHOLDER");
-    all.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
-    all.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
+    const objects = [];
+    objects[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+    objects[2] = "PAGE_PLACEHOLDER";
+    objects[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>";
+    objects[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>";
     const pageIds = [];
+
     chunks.forEach((chunkLines) => {
-      const contentId = all.length + 1;
-      let stream = "BT\n/F1 18 Tf\n0 0 0 rg\n50 790 Td\n(" + safePdfText(heading).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)") + ") Tj\nET\n";
-      let y = 760;
+      let stream = "BT\n/F2 16 Tf\n50 790 Td\n(" + safePdfText(heading).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)") + ") Tj\nET\n";
+      let y = 758;
       chunkLines.forEach((line) => {
         const clean = safePdfText(line).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
-        const font = /:$/.test(line) ? "/F2 11 Tf" : "/F1 10 Tf";
+        const font = /:$/.test(line) ? "/F2 10 Tf" : "/F1 9.5 Tf";
         stream += "BT\n" + font + "\n50 " + y + " Td\n(" + clean + ") Tj\nET\n";
-        y -= 15;
+        y -= 14;
       });
-      all.push("<< /Length " + stream.length + " >>\nstream\n" + stream + "endstream");
-      const pageId = all.length + 1;
+      objects.push("<< /Length " + stream.length + " >>\nstream\n" + stream + "endstream");
+      const contentId = objects.length - 1;
+      objects.push("PAGE_PLACEHOLDER");
+      const pageId = objects.length - 1;
       pageIds.push(pageId);
-      all.push("PAGE_PLACEHOLDER");
-      all[contentId - 1] = "<< /Length " + stream.length + " >>\nstream\n" + stream + "endstream";
     });
-    all[1] = "<< /Type /Pages /Kids [" + pageIds.map((id) => id + " 0 R").join(" ") + "] /Count " + pageIds.length + " >>";
-    let nextIndex = 5;
-    chunks.forEach(() => {
-      const contentId = nextIndex;
-      const pageId = nextIndex + 1;
-      all[pageId - 1] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageWidth + " " + pageHeight + "] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents " + contentId + " 0 R >>";
-      nextIndex += 2;
-    });
+
+    objects[2] = "<< /Type /Pages /Kids [" + pageIds.map((id) => id + " 0 R").join(" ") + "] /Count " + pageIds.length + " >>";
+    for (let index = 0; index < pageIds.length; index += 1) {
+      const pageId = pageIds[index];
+      const contentId = pageId - 1;
+      objects[pageId] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageWidth + " " + pageHeight + "] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents " + contentId + " 0 R >>";
+    }
 
     let pdf = "%PDF-1.4\n";
     const offsets = [0];
-    all.forEach((body, index) => {
-      offsets[index + 1] = pdf.length;
-      pdf += (index + 1) + " 0 obj\n" + body + "\nendobj\n";
-    });
-    const xref = pdf.length;
-    pdf += "xref\n0 " + (all.length + 1) + "\n";
+    for (let id = 1; id < objects.length; id += 1) {
+      offsets[id] = pdf.length;
+      pdf += id + " 0 obj\n" + objects[id] + "\nendobj\n";
+    }
+    const xrefOffset = pdf.length;
+    pdf += "xref\n0 " + objects.length + "\n";
     pdf += "0000000000 65535 f \n";
-    offsets.slice(1).forEach((offset) => { pdf += String(offset).padStart(10, "0") + " 00000 n \n"; });
-    pdf += "trailer\n<< /Size " + (all.length + 1) + " /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF";
+    for (let id = 1; id < objects.length; id += 1) {
+      pdf += String(offsets[id]).padStart(10, "0") + " 00000 n \n";
+    }
+    pdf += "trailer\n<< /Size " + objects.length + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
     return new Blob([pdf], { type: "application/pdf" });
   }
 
   function downloadPdf(blob, filename) {
+    if (!(blob instanceof Blob) || blob.type !== "application/pdf" || blob.size < 100) {
+      throw new Error("invalid_pdf");
+    }
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
     link.download = filename;
+    link.rel = "noopener";
     document.body.append(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 3000);
+    try {
+      link.click();
+    } finally {
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    }
+  }
+
+  function dynamicCvFilename(analysis) {
+    const role = (analysis?.roleName || "Software Developer").toLowerCase();
+    let suffix = "Software_Developer";
+    if (/android|kotlin|compose|mobile/.test(role)) suffix = "Android_Developer";
+    else if (/frontend|angular|ux|ui|web/.test(role)) suffix = "Frontend_Developer";
+    else if (/backend|python|django|node|server/.test(role)) suffix = "Backend_Developer";
+    else if (/tech lead|líder tecnológico|leader|lead/.test(role)) suffix = "Tech_Lead";
+    else if (/full stack|fullstack/.test(role)) suffix = "Full_Stack_Developer";
+    else if (/react native/.test(role)) suffix = "React_Native_Developer";
+    else if (/ai|inteligencia artificial/.test(role)) suffix = "AI_Developer";
+    return "CV_Laura_Alfonso_" + suffix + ".pdf";
   }
 
   async function analyzeVacancy(text) {
@@ -513,15 +544,69 @@
 
   function renderVacancyAnalysis(analysis) {
     const es = language === "es";
-    const title = es ? "Puesto analizado: " : "Analyzed role: ";
     const body = document.createElement("div");
     body.className = "laura-ai-analysis";
-    body.innerHTML = "";
-    const addLine = (label, value) => { const p = document.createElement("p"); p.innerHTML = "<strong></strong> <span></span>"; p.querySelector("strong").textContent = label; p.querySelector("span").textContent = value; body.append(p); };
-    addLine(title, analysis.roleName);
-    addLine(es ? "Compatibilidad estimada:" : "Estimated compatibility:", analysis.percentage + "%");
-    addLine(es ? "Coincidencias comprobadas:" : "Confirmed matches:", analysis.matched.slice(0, 12).join(", ") || (es ? "No confirmadas" : "Not confirmed"));
-    addLine(es ? "Requisitos pendientes de confirmar:" : "Requirements pending confirmation:", analysis.missing.slice(0, 12).join(", ") || (es ? "Ninguno identificado" : "None identified"));
+
+    const addParagraph = (text, strongPrefix) => {
+      const p = document.createElement("p");
+      if (strongPrefix) {
+        const strong = document.createElement("strong");
+        strong.textContent = strongPrefix;
+        p.append(strong, document.createTextNode(text));
+      } else p.textContent = text;
+      body.append(p);
+    };
+
+    addParagraph(analysis.roleName, es ? "Puesto analizado: " : "Analyzed role: ");
+
+    const roleLower = analysis.roleName.toLowerCase();
+    let summary;
+    if (/android|kotlin|compose|mobile|móvil/.test(roleLower)) {
+      summary = es
+        ? "Laura puede ser una candidata sólida para este puesto porque cuenta con experiencia profesional en desarrollo Android con Kotlin y Jetpack Compose en Macropay, incluyendo arquitectura, persistencia, integraciones, pruebas y publicación de versiones."
+        : "Laura can be a strong candidate for this role because she has professional Android experience with Kotlin and Jetpack Compose at Macropay, including architecture, persistence, integrations, testing, and app releases.";
+    } else if (/angular|frontend|ux|ui|web/.test(roleLower)) {
+      summary = es
+        ? "Laura cuenta con experiencia real en desarrollo web con Angular, TypeScript y JavaScript en Macropay, donde participó en un portal de administración de notificaciones push integrado con servicios backend, Parse y aplicaciones Android."
+        : "Laura has real web development experience with Angular, TypeScript, and JavaScript at Macropay, where she contributed to a push-notification administration portal integrated with backend services, Parse, and Android apps.";
+    } else if (/python|django|backend|node|node\.js/.test(roleLower)) {
+      summary = es
+        ? "Laura cuenta con experiencia profesional en backend e integración de servicios: Node.js y JavaScript en Macropay, y Python, Django y Docker en Zubale para automatizaciones y un chatbot integrado con Slack."
+        : "Laura has professional backend and integration experience: Node.js and JavaScript at Macropay, and Python, Django, and Docker at Zubale for automation and a Slack-integrated chatbot.";
+    } else if (/react native|ios|multiplataforma/.test(roleLower)) {
+      summary = es
+        ? "Laura tiene experiencia comprobada en aplicaciones Android e iOS con React Native en Zubale y Servifácil, además de preparación y liberación de versiones a Google Play Store y Apple App Store."
+        : "Laura has verified React Native experience for Android and iOS at Zubale and Servifácil, including preparing and releasing versions to Google Play Store and Apple App Store.";
+    } else if (/tech lead|lider|líder|lead/.test(roleLower)) {
+      summary = es
+        ? "Laura combina experiencia técnica con colaboración transversal y liderazgo funcional de proyectos en Macropay. Su formación en Administración y Liderazgo complementa su participación con arquitectura, backend, frontend, QA y producto."
+        : "Laura combines technical experience with cross-functional project leadership at Macropay. Her Administration and Leadership studies complement collaboration with architecture, backend, frontend, QA, and product teams.";
+    } else {
+      summary = es
+        ? "Laura cuenta con una trayectoria multidisciplinaria en desarrollo móvil, backend, integración de servicios, automatización, pruebas y publicación de aplicaciones. Sus fortalezas se relacionan con la experiencia real documentada en Macropay, Zubale y Servifácil."
+        : "Laura has a multidisciplinary background in mobile development, backend work, service integration, automation, testing, and app releases. Her strengths are supported by documented experience at Macropay, Zubale, and Servifácil.";
+    }
+    addParagraph(summary);
+
+    addParagraph(
+      analysis.matched.slice(0, 12).join(", ") || (es ? "Se identificaron habilidades transferibles, pero no coincidencias técnicas directas confirmadas." : "Transferable strengths were identified, but no confirmed direct technical matches."),
+      es ? "Habilidades coincidentes: " : "Matching skills: "
+    );
+    addParagraph(
+      analysis.missing.slice(0, 12).join(", ") || (es ? "No se identificaron requisitos adicionales pendientes en la descripción proporcionada." : "No additional pending requirements were identified in the provided description."),
+      es ? "Requisitos pendientes de confirmar: " : "Requirements pending confirmation: "
+    );
+    addParagraph(
+      analysis.percentage + "%",
+      es ? "Compatibilidad estimada: " : "Estimated compatibility: "
+    );
+    addParagraph(es
+      ? "Esta compatibilidad es una estimación explicable basada exclusivamente en evidencia profesional confirmada; no representa una garantía de contratación."
+      : "This compatibility is an explainable estimate based only on confirmed professional evidence; it is not a hiring guarantee.");
+    addParagraph(es
+      ? "Si deseas conocer más sobre la experiencia de Laura, sus proyectos o cómo puede contribuir a tu equipo, no dudes en contactarla directamente. Actualmente cuenta con disponibilidad inmediata y estará encantada de conversar contigo sobre nuevas oportunidades profesionales."
+      : "If you would like to learn more about Laura's experience, projects, or how she could contribute to your team, feel free to contact her directly. She is currently immediately available and will be glad to discuss new professional opportunities.");
+
     const actions = document.createElement("div");
     actions.className = "laura-ai-analysis-actions";
     const pdfButton = document.createElement("button");
@@ -537,7 +622,22 @@
     contactButton.target = "_blank";
     contactButton.rel = "noopener noreferrer";
     contactButton.textContent = es ? "Contactar a Laura" : "Contact Laura";
-    actions.append(pdfButton, generalButton, contactButton);
+    const emailButton = document.createElement("a");
+    emailButton.href = "mailto:lauraac140231@gmail.com";
+    emailButton.textContent = es ? "Enviar correo" : "Send email";
+    const linkedinButton = document.createElement("a");
+    linkedinButton.href = "https://www.linkedin.com/in/laura-alfonso-974689107/";
+    linkedinButton.target = "_blank";
+    linkedinButton.rel = "noopener noreferrer";
+    linkedinButton.textContent = "LinkedIn";
+    const againButton = document.createElement("button");
+    againButton.type = "button";
+    againButton.textContent = es ? "Analizar otra vacante" : "Analyze another vacancy";
+    againButton.addEventListener("click", () => {
+      input.value = es ? "Analiza esta vacante: " : "Analyze this vacancy: ";
+      input.focus();
+    });
+    actions.append(pdfButton, generalButton, contactButton, emailButton, linkedinButton, againButton);
     body.append(actions);
     const message = document.createElement("p");
     message.className = "laura-ai-message";
@@ -552,46 +652,64 @@
     const es = language === "es";
     const knowledge = vacancyKnowledge || latestAnalysis?.knowledge;
     if (!knowledge) { getVacancyKnowledge().then(() => generatePersonalizedCv(analysis)); return; }
-    const matched = analysis ? analysis.matched : [];
-    const lines = [];
-    lines.push(knowledge.profile.name);
-    lines.push(knowledge.profile.professional_title);
-    lines.push((knowledge.profile.location || "") + " | " + (knowledge.profile.email || "") + " | " + (knowledge.profile.phone || ""));
-    lines.push("");
-    lines.push(es ? "PERFIL PROFESIONAL:" : "PROFESSIONAL PROFILE:");
-    lines.push(knowledge.profile.summary);
-    lines.push("");
-    lines.push(es ? "EXPERiencia DESTACADA:" : "RELEVANT EXPERIENCE:");
-    const experiences = [...knowledge.experience].sort((a, b) => {
-      const aText = JSON.stringify(a).toLowerCase();
-      const bText = JSON.stringify(b).toLower();
-      const aScore = matched.reduce((sum, tech) => sum + (aText.includes(tech.toLowerCase()) ? 5 : 0), 0);
-      const bScore = matched.reduce((sum, tech) => sum + (bText.includes(tech.toLowerCase()) ? 5 : 0), 0);
-      return bScore - aScore;
-    });
-    experiences.forEach((job) => {
-      lines.push(job.role + " - " + job.company);
-      lines.push(job.period);
-      lines.push(job.summary);
-      if (job.technologies && job.technologies.length) lines.push("Tecnologias: " + job.technologies.join(" | "));
+    setStatus(es ? "Generando el CV en PDF…" : "Generating the PDF resume…", "info");
+
+    try {
+      const matched = analysis ? analysis.matched : [];
+      const lines = [];
+      lines.push(knowledge.profile.name);
+      lines.push(knowledge.profile.professional_title);
+      lines.push((knowledge.profile.location || "") + " | " + (knowledge.profile.email || "") + " | " + (knowledge.profile.phone || ""));
       lines.push("");
-    });
-    lines.push(es ? "HABILIDADES:" : "SKILLS:");
-    lines.push(matched.length ? matched.join(" | ") : Object.values(knowledge.skills).flat().join(" | "));
-    lines.push("");
-    lines.push(es ? "FORMACION:" : "EDUCATION:");
-    knowledge.education.forEach((item) => lines.push(item.qualification + (item.institution ? " - " + item.institution : "")));
-    lines.push("");
-    lines.push(es ? "IDIOMAS:" : "LANGUAGES:");
-    lines.push("Espanol: nativo | Ingles: basico (A1), actualmente en aprendizaje");
-    if (analysis) {
+      lines.push(es ? "PERFIL PROFESIONAL:" : "PROFESSIONAL PROFILE:");
+      lines.push(knowledge.profile.summary);
+      if (analysis) {
+        lines.push("");
+        lines.push(es ? "PUESTO OBJETIVO:" : "TARGET ROLE:");
+        lines.push(analysis.roleName);
+      }
       lines.push("");
-      lines.push(es ? "VACANTE OBJETIVO: " + analysis.roleName : "TARGET ROLE: " + analysis.roleName);
-      lines.push(es ? "Compatibilidad estimada: " + analysis.percentage + "% (evaluacion preliminar explicable)" : "Estimated compatibility: " + analysis.percentage + "% (preliminary explainable assessment)");
+      lines.push(es ? "EXPERIENCIA DESTACADA:" : "RELEVANT EXPERIENCE:");
+
+      const experiences = [...knowledge.experience].sort((a, b) => {
+        const aText = JSON.stringify(a).toLowerCase();
+        const bText = JSON.stringify(b).toLowerCase();
+        const aScore = matched.reduce((sum, tech) => sum + (aText.includes(tech.toLowerCase()) ? 5 : 0), 0);
+        const bScore = matched.reduce((sum, tech) => sum + (bText.includes(tech.toLowerCase()) ? 5 : 0), 0);
+        return bScore - aScore;
+      });
+      experiences.forEach((job) => {
+        lines.push(job.role + " - " + job.company);
+        lines.push(job.period);
+        lines.push(job.summary);
+        if (job.delivery_and_quality?.length) {
+          job.delivery_and_quality.slice(0, 6).forEach((item) => lines.push("- " + item));
+        }
+        if (job.technologies?.length) lines.push((es ? "Tecnologias: " : "Technologies: ") + job.technologies.join(" | "));
+        lines.push("");
+      });
+
+      lines.push(es ? "HABILIDADES:" : "SKILLS:");
+      const skillList = matched.length ? matched : Object.values(knowledge.skills).flat();
+      lines.push([...new Set(skillList)].join(" | "));
+      lines.push("");
+      lines.push(es ? "FORMACION:" : "EDUCATION:");
+      knowledge.education.forEach((item) => lines.push(item.qualification + (item.institution ? " - " + item.institution : "")));
+      if (knowledge.certifications_and_training?.length) {
+        lines.push(es ? "Certificaciones y formacion:" : "Certifications and training:");
+        knowledge.certifications_and_training.forEach((item) => lines.push("- " + item));
+      }
+      lines.push("");
+      lines.push(es ? "IDIOMAS:" : "LANGUAGES:");
+      lines.push(es ? "Español: nativo | Inglés: básico (A1), actualmente en aprendizaje" : "Spanish: native | English: beginner (A1), currently learning");
+
+      const blob = createTextPdf(lines, es ? "Curriculum profesional - Laura Alfonso" : "Professional Resume - Laura Alfonso");
+      downloadPdf(blob, es ? dynamicCvFilename(analysis).replace(".pdf", "_ES.pdf") : dynamicCvFilename(analysis).replace(".pdf", "_EN.pdf"));
+      setStatus(es ? "CV listo: la descarga del PDF ha comenzado." : "Resume ready: the PDF download has started.", "success");
+    } catch (error) {
+      setStatus(es ? "No se pudo generar el PDF. Inténtalo de nuevo." : "The PDF could not be generated. Please try again.", "error");
+      console.error("PDF generation failed", error);
     }
-    const blob = createTextPdf(lines, es ? "Curriculum profesional - Laura Alfonso" : "Professional Resume - Laura Alfonso");
-    downloadPdf(blob, es ? "CV_Laura_Alfonso_ES.pdf" : "Laura_Alfonso_Resume_EN.pdf");
-    setStatus(es ? "CV listo: la descarga ha comenzado." : "Resume ready: download has started.", "success");
   }
 
   async function submitQuestion(question) {
@@ -635,7 +753,7 @@
       }
       return;
     }
-    if (isVacancyRequest(normalized) && !/experiencia (profesional|en)|qué tecnología|what technologies|skills|habilidades técnicas|frontend y backend|frontend and backend/i.test(normalized)) {
+    if (isVacancyRequest(normalized) && !isSpecificExperienceQuestion(normalized)) {
       try {
         const analysis = await analyzeVacancy(normalized);
         renderVacancyAnalysis(analysis);
