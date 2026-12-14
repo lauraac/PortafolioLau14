@@ -1201,6 +1201,22 @@ h3 {
   font-size: 0.78rem;
   text-decoration: none;
 }
+.laura-ai-analysis-message {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 4px 2px 8px !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.laura-ai-analysis {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.laura-ai-pdf-fallback {
+  color: #d7faff;
+  font-size: 0.78rem;
+}
 @media (max-width: 480px) {
   .laura-ai {
     right: max(12px, env(safe-area-inset-right));

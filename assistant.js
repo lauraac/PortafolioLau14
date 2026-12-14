@@ -143,6 +143,45 @@
   let captchaLoadPromise = null;
   let language = document.documentElement.lang === "en" ? "en" : "es";
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let recruiterState = {
+    intention: null,
+    role: null,
+    technologies: [],
+    description: null,
+    relatedExperience: [],
+    matches: [],
+    pending: [],
+    analysis: null,
+    cvType: null,
+    language
+  };
+
+  try {
+    const storedState = sessionStorage.getItem("laura-ai-recruiter-state");
+    if (storedState) recruiterState = { ...recruiterState, ...JSON.parse(storedState) };
+  } catch {}
+
+  function saveRecruiterState() {
+    recruiterState.language = language;
+    try { sessionStorage.setItem("laura-ai-recruiter-state", JSON.stringify(recruiterState)); } catch {}
+  }
+
+  function resetRecruiterState() {
+    recruiterState = {
+      intention: null,
+      role: null,
+      technologies: [],
+      description: null,
+      relatedExperience: [],
+      matches: [],
+      pending: [],
+      analysis: null,
+      cvType: null,
+      language
+    };
+    latestAnalysis = null;
+    try { sessionStorage.removeItem("laura-ai-recruiter-state"); } catch {}
+  }
 
   function setStatus(message, state = "") {
     status.textContent = message;
@@ -370,6 +409,15 @@
     return /¿?laura (tiene|ha trabajado|cuenta|usa|maneja)|does laura|what is laura|has laura|experiencia (con|en)|experience (with|in)|qué tecnologías|what technologies|proyecto|project|habilidades técnicas|technical skills/.test(value);
   }
 
+  function isCvRequest(text) {
+    return /\b(cv|curriculum|currículum|resume|résumé|hoja de vida)\b|quiero ver.*perfil|me interesa.*perfil|download.*resume|can i see.*resume|manda.*cv|mandame.*cv/i.test(text);
+  }
+
+  function isProfileRequest(text) {
+    const value = normalizeRecruiterText(text);
+    return detectedTechnologyAliases(value).length > 0 || /desarrollador|programador|developer|ingeniero|lider|leader|vacante|puesto|hiring|reclut/.test(value);
+  }
+
   function titleCase(value) {
     return value.replace(/\b\w/g, (letter) => letter.toUpperCase());
   }
@@ -390,43 +438,41 @@
     let chunk = [];
     lines.forEach((line) => {
       const clean = safePdfText(line);
-      const wrapped = clean.match(/.{1,88}(?:\s|$)|.{1,88}/g) || [""];
+      const wrapped = clean.match(/.{1,86}(?:\s|$)|.{1,86}/g) || [""];
       wrapped.forEach((part) => {
-        if (chunk.length >= 48) { chunks.push(chunk); chunk = []; }
+        if (chunk.length >= 46) { chunks.push(chunk); chunk = []; }
         chunk.push(part.trimEnd());
       });
     });
-    if (!chunks.length || chunk.length) chunks.push(chunk);
+    if (chunk.length) chunks.push(chunk);
 
-    const objects = [];
-    objects[1] = "<< /Type /Catalog /Pages 2 0 R >>";
-    objects[2] = "PAGE_PLACEHOLDER";
-    objects[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>";
-    objects[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>";
+    const objects = [
+      null,
+      "<< /Type /Catalog /Pages 2 0 R >>",
+      null,
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>"
+    ];
     const pageIds = [];
 
     chunks.forEach((chunkLines) => {
-      let stream = "BT\n/F2 16 Tf\n50 790 Td\n(" + safePdfText(heading).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)") + ") Tj\nET\n";
+      let stream = "BT\n/F2 15 Tf\n50 790 Td\n(" + safePdfText(heading).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)") + ") Tj\nET\n";
       let y = 758;
       chunkLines.forEach((line) => {
         const clean = safePdfText(line).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
-        const font = /:$/.test(line) ? "/F2 10 Tf" : "/F1 9.5 Tf";
+        const font = /:$/.test(line) ? "/F2 9.5 Tf" : "/F1 9 Tf";
         stream += "BT\n" + font + "\n50 " + y + " Td\n(" + clean + ") Tj\nET\n";
-        y -= 14;
+        y -= 13;
       });
+      const contentId = objects.length;
       objects.push("<< /Length " + stream.length + " >>\nstream\n" + stream + "endstream");
-      const contentId = objects.length - 1;
+      const pageId = objects.length;
       objects.push("PAGE_PLACEHOLDER");
-      const pageId = objects.length - 1;
       pageIds.push(pageId);
+      objects[pageId] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageWidth + " " + pageHeight + "] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents " + contentId + " 0 R >>";
     });
 
     objects[2] = "<< /Type /Pages /Kids [" + pageIds.map((id) => id + " 0 R").join(" ") + "] /Count " + pageIds.length + " >>";
-    for (let index = 0; index < pageIds.length; index += 1) {
-      const pageId = pageIds[index];
-      const contentId = pageId - 1;
-      objects[pageId] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageWidth + " " + pageHeight + "] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents " + contentId + " 0 R >>";
-    }
 
     let pdf = "%PDF-1.4\n";
     const offsets = [0];
@@ -454,11 +500,21 @@
     link.download = filename;
     link.rel = "noopener";
     document.body.append(link);
+
     try {
       link.click();
+      const openLink = document.createElement("a");
+      openLink.href = url;
+      openLink.target = "_blank";
+      openLink.rel = "noopener";
+      openLink.textContent = language === "es" ? "Abrir PDF / guardar copia" : "Open PDF / save copy";
+      openLink.className = "laura-ai-pdf-fallback";
+      openLink.style.display = "block";
+      openLink.style.marginTop = "8px";
+      messagesContainer.append(openLink);
     } finally {
       link.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
     }
   }
 
@@ -475,71 +531,128 @@
     return "CV_Laura_Alfonso_" + suffix + ".pdf";
   }
 
+  function normalizeRecruiterText(text) {
+    return text.toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/\bphyton\b|\bpit[oó]n\b|\bpyhton\b/g, "python")
+      .replace(/kotlyn/g, "kotlin")
+      .replace(/react[ -]?native|\brn\b/g, "react native")
+      .replace(/chat[ -]?bot/g, "chatbot")
+      .replace(/back[ -]?end/g, "backend")
+      .replace(/front[ -]?end/g, "frontend")
+      .replace(/android[ -]?developer/g, "android developer")
+      .replace(/tech[ -]?lead|lider tecnico|liderazgo tecnologico/g, "tech lead")
+      .replace(/ux[ /-]?ui|diseno de interfaces|diseno de aplicaciones/g, "ux ui")
+      .replace(/[^a-z0-9+#./ -]/g, " ")
+      .replace(/\s+/g, " ").trim();
+  }
+
+  function levenshtein(a, b) {
+    const rows = Array.from({ length: b.length + 1 }, (_, i) => [i]);
+    for (let i = 0; i <= a.length; i += 1) rows[0][i] = i;
+    for (let i = 1; i <= b.length; i += 1) {
+      for (let j = 1; j <= a.length; j += 1) {
+        rows[i][j] = Math.min(rows[i - 1][j] + 1, rows[i][j - 1] + 1, rows[i - 1][j - 1] + (a[j - 1] === b[i - 1] ? 0 : 1));
+      }
+    }
+    return rows[b.length][a.length];
+  }
+
+  function detectedTechnologyAliases(normalized) {
+    const aliases = [
+      ["Python", ["python", "phyton", "piton"]], ["Django", ["django"]], ["Docker", ["docker"]],
+      ["Node.js", ["node js", "node.js", "node"]],       ["JavaScript", ["javascript"]],
+      ["TypeScript", ["typescript"]], ["Angular", ["angular"]], ["Kotlin", ["kotlin", "kotlyn"]],
+      ["Jetpack Compose", ["jetpack compose", "compose"]], ["Android", ["android", "android developer"]],
+      ["React Native", ["react native", " rn ", "rn"]], ["iOS", ["ios", "iphone", "xcode"]],
+      ["REST APIs", ["rest api", "rest apis", "api rest"]], ["Firebase", ["firebase"]],
+      ["QA", ["qa", "quality assurance", "testing"]], ["Snyk", ["snyk"]],
+      ["Automation", ["automation", "automatizacion", "automatización"]], ["Chatbot", ["chatbot", "bot conversacional", "bots conversacionales"]],
+      ["Slack", ["slack"]], ["Backend", ["backend", "back end"]], ["Frontend", ["frontend", "front end"]],
+      ["UX/UI", ["ux ui", "diseno interfaces", "diseno aplicaciones"]], ["Full Stack", ["full stack", "fullstack"]],
+      ["Tech Lead", ["tech lead", "lider tecnico", "liderazgo tecnologico"]], ["AI", ["inteligencia artificial", "ai", "agentes ia"]]
+    ];
+
+    const found = [];
+    aliases.forEach(([canonical, forms]) => {
+      if (forms.some((form) => {
+        const needle = form.trim();
+        if (normalized.includes(needle)) return true;
+        if (needle.length >= 5) {
+          return normalized.split(/[^a-z0+./#]+/).some((word) => levenshtein(word, needle) <= (needle.length >= 8 ? 2 : 1));
+        }
+        return false;
+      })) found.push(canonical);
+    });
+    return [...new Set(found)];
+  }
+
   async function analyzeVacancy(text) {
     const knowledge = await getVacancyKnowledge();
-    const lower = text.toLowerCase();
-    const techPool = new Set();
-    knowledge.experience.forEach((job) => (job.technologies || []).forEach((tech) => techPool.add(tech)));
-    Object.values(knowledge.skills || {}).forEach((items) => items.forEach((item) => techPool.add(item)));
+    const normalized = normalizeRecruiterText(text);
+    const evidenceText = JSON.stringify(knowledge).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const technologies = detectedTechnologyAliases(normalized);
 
-    const directAliases = {};
-    ["Node.js", "Node js", "REST APIs", "Android", "iOS", "Angular", "Python", "Django", "Docker", "React Native", "Kotlin", "TypeScript", "JavaScript", "Firebase", "Git", "MVVM", "Clean Architecture", "Room", "Xcode", "QA", "Postman", "Full Stack"].forEach((tech) => techPool.add(tech));
-    const extracted = [...techPool].filter((tech) => {
-      const escaped = tech.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      return new RegExp("\\b" + escaped + "\\b", "i").test(lower);
+    const matched = technologies.filter((technology) => {
+      const needle = normalizeRecruiterText(technology);
+      return evidenceText.includes(needle) || (["Backend", "Frontend", "Automation", "Chatbot", "QA", "Android", "iOS"].includes(technology) && evidenceText.includes(needle));
     });
 
-    const matched = [];
-    const notConfirmed = [];
-    extracted.forEach((tech) => {
-      const found = [...techPool].some((known) => known.toLowerCase() === tech.toLowerCase());
-      if (found) matched.push(tech); else notConfirmed.push(tech);
-    });
+    const unknownTerms = [...normalized.matchAll(/\b(?:ruby|rails|php|laravel|java|swift|c#|go|scala|aws|azure|gcp|kubernetes|terraform|vue|svelte|machine learning|deep learning)\b/g)]
+      .map((match) => match[0])
+      .filter((term) => !evidenceText.includes(normalizeRecruiterText(term)));
 
-    const evidenceText = JSON.stringify(knowledge).toLowerCase();
-    const unknownTechMatches = [...lower.matchAll(/\b(?:react|vue|svelte|ruby|rails|php|laravel|java|swift|c#|go|scala|aws|azure|gcp|kubernetes|terraform)\b/g)].map((match) => titleCase(match[0]));
-    unknownTechMatches.forEach((tech) => {
-      if (!evidenceText.includes(tech.toLowerCase())) notConfirmed.push(tech);
-    });
+    const pending = [...new Set([...unknownTerms.map(titleCase), ...technologies.filter((technology) => !matched.includes(technology))])];
 
-    const essentialSplit = lower.split(/deseable|desired|nice to have|plus|prefer/i)[0];
-    const essential = extracted.filter((tech) => essentialSplit.includes(tech.toLowerCase()));
-    const desired = extracted.filter((tech) => !essential.includes(tech));
+    let roleName = "Vacante tecnológica";
+    if (/python|django|chatbot|chat bot|automat/.test(normalized)) roleName = language === "es" ? "Desarrollador Python - Chatbots y automatización" : "Python Developer - Chatbots and Automation";
+    else if (/android|kotlin|compose/.test(normalized)) roleName = language === "es" ? "Android Developer" : "Android Developer";
+    else if (/react native|\brn\b/.test(normalized)) roleName = "React Native Developer";
+    else if (/angular|frontend|ux ui|diseno/.test(normalized)) roleName = language === "es" ? "Desarrollador Frontend - Angular y UX/UI" : "Frontend Developer - Angular and UX/UI";
+    else if (/node|backend|python|django/.test(normalized)) roleName = language === "es" ? "Desarrollador Backend" : "Backend Developer";
+    else if (/tech lead|lider/.test(normalized)) roleName = language === "es" ? "Tech Lead / Líder Técnico" : "Tech Lead / Technical Lead";
+    else if (/full stack/.test(normalized)) roleName = "Full Stack Developer";
+    else if (/inteligencia artificial|\bai\b/.test(normalized)) roleName = language === "es" ? "Desarrollador con inteligencia artificial" : "AI-Aware Software Developer";
 
-    const responsibilityTerms = /api|desarrollo|arquitectura|automatizaci|publicaci|prueba|manten|integraci|lider|lead|qa|backend|frontend|mobile|móvil|software/;
-    const experienceConfirmed = /android|kotlin|compose|react native|node|angular|python|django|docker|firebase|rest|xcode|ios|lider|lead|team|arquitectura|qa/.test(lower) && extracted.length > 0;
-
-    const weights = {
-      essential: essential.length ? 45 : 0,
-      experience: responsibilityTerms.test(lower) ? 30 : 0,
-      desired: desired.length ? 10 : 0,
-      level: /senior|lead|líder|lider|experiencia|experience|years|años/.test(lower) ? 10 : 0,
-      other: /english|inglés|idioma|location|ubicación|degree|licenciatura/.test(lower) ? 5 : 0
-    };
-    const active = Object.values(weights).reduce((sum, value) => sum + value, 0);
-    const scale = active ? 100 / active : 1;
-
-    let score = 0;
-    if (essential.length) {
-      const directEssential = essential.filter((tech) => evidenceText.includes(tech.toLowerCase())).length;
-      score += 45 * scale * (directEssential / essential.length);
+    const isDetailedVacancy = /must|required|requisitos|responsabil|indispensable|desired|deseable|años|years|senior|inglés|english|degree|licenciatura|framework|experiencia/.test(normalized);
+    let percentage = null;
+    if (isDetailedVacancy) {
+      const essentialTerms = matched;
+      const directCount = essentialTerms.length;
+      const unknownCount = pending.length;
+      const totalRequirements = Math.max(directCount + unknownCount, 1);
+      const responsibilityMatch = /api|backend|frontend|mobile|movil|android|testing|qa|automati|lider|architecture|arquitect/.test(normalized);
+      const score = directCount * 70 + (responsibilityMatch ? 20 : 0);
+      percentage = Math.max(5, Math.min(95, Math.round(score / (totalRequirements + (responsibilityMatch ? 1 : 0)))));
     }
-    if (weights.experience) score += experienceConfirmed ? 30 * scale : 15 * scale;
-    if (desired.length) {
-      const directDesired = desired.filter((tech) => evidenceText.includes(tech.toLowerCase())).length;
-      score += 10 * scale * (directDesired / desired.length);
-    }
-    if (weights.level) score += /senior|experience|experiencia|lead|líder|lider/.test(lower) ? 10 * scale : 5 * scale;
-    if (weights.other) score += 2.5 * scale;
-    const percentage = Math.max(0, Math.min(100, Math.round(score)));
 
-    const roleMatch = text.match(/(?:puesto|position|role|busco|necesito|buscar|hiring)[^\n:.]{0,90}/i);
-    const roleName = roleMatch ? roleMatch[0].replace(/^(?:puesto|position|role|busco|necesito|buscar|hiring)\s*:?[\s-]* /i, "").trim() : (essential[0] ? titleCase(essential[0]) + " Developer" : "Vacante tecnológica");
+    const isEnglishRequirement = /inglés avanzado|english advanced|advanced english|fluent english|inglés fluido/.test(normalized);
+    if (isEnglishRequirement) pending.push(language === "es" ? "Inglés avanzado no confirmado (nivel actual básico)" : "Advanced English not confirmed (current level: beginner)");
 
-    const uniqueMatched = [...new Set(matched)].filter((tech) => evidenceText.includes(tech.toLowerCase()));
-    const uniqueMissing = [...new Set(notConfirmed.filter((tech) => !evidenceText.includes(tech.toLowerCase())))];
-    latestAnalysis = { roleName, percentage, matched: uniqueMatched, missing: uniqueMissing, essential, desired, weights, knowledge, text };
-    return latestAnalysis;
+    const relatedExperience = [];
+    if (/python|django|chatbot|automat/.test(normalized)) relatedExperience.push("Zubale: Python, Django, Docker, Slack, chatbots y automatización");
+    if (/node|backend|api/.test(normalized)) relatedExperience.push("Macropay: Node.js, JavaScript, APIs REST, Parse y integración entre backend, web y Android");
+    if (/android|kotlin|compose|movil|mobile/.test(normalized)) relatedExperience.push("Macropay: Kotlin, Jetpack Compose, Clean Architecture, MVVM, Room, Hilt y publicación Android");
+    if (/react native|rn|ios/.test(normalized)) relatedExperience.push("Zubale y Servifácil: React Native, Android e iOS, Xcode y publicación en Play Store/App Store");
+    if (/angular|frontend|web|ux ui|diseno/.test(normalized)) relatedExperience.push("Macropay: portal web con Angular, TypeScript, JavaScript, APIs REST y propuesta de interfaz aceptada");
+    if (/qa|snyk|security|seguridad|testing/.test(normalized)) relatedExperience.push("Macropay: pruebas unitarias, funcionales, QA, Snyk, ciberseguridad y proceso de liberación");
+    if (/tech lead|lider|lead/.test(normalized)) relatedExperience.push("Macropay: colaboración técnica transversal con arquitectura, backend, frontend, QA y producto; Maestría en Administración y Liderazgo");
+
+    const transferable = ["Lógica de programación", "Integración de APIs REST", "Resolución de incidencias", "Comunicación entre sistemas", "Pruebas y publicación de aplicaciones"];
+
+    const analysis = { roleName, percentage, matched: [...new Set(matched)], missing: [...new Set(pending)], essential: matched, desired: [], transferable, relatedExperience, knowledge, text, preliminary: percentage === null };
+    latestAnalysis = analysis;
+    recruiterState.intention = "vacancy_analysis";
+    recruiterState.role = roleName;
+    recruiterState.technologies = technologies;
+    recruiterState.description = text;
+    recruiterState.relatedExperience = relatedExperience;
+    recruiterState.matches = analysis.matched;
+    recruiterState.pending = analysis.missing;
+    recruiterState.analysis = analysis;
+    recruiterState.cvType = roleName;
+    saveRecruiterState();
+    return analysis;
   }
 
   function renderVacancyAnalysis(analysis) {
@@ -742,6 +855,9 @@
     if (/generar cv general|generate general resume/i.test(normalized)) {
       try {
         await getVacancyKnowledge();
+        recruiterState.cvType = "general";
+        recruiterState.analysis = null;
+        saveRecruiterState();
         generatePersonalizedCv(null);
       } catch {
         setStatus(strings[language].errors.knowledge_unavailable, "error");
@@ -753,7 +869,33 @@
       }
       return;
     }
-    if (isVacancyRequest(normalized) && !isSpecificExperienceQuestion(normalized)) {
+    if (isCvRequest(normalized)) {
+      try {
+        await getVacancyKnowledge();
+        if (recruiterState.analysis || latestAnalysis) {
+          const analysis = recruiterState.analysis || latestAnalysis;
+          generatePersonalizedCv(analysis);
+          addMessage("assistant", language === "es"
+            ? "He preparado el CV personalizado utilizando el perfil solicitado anteriormente."
+            : "I prepared the personalized resume using the role identified earlier.");
+        } else {
+          generatePersonalizedCv(null);
+          addMessage("assistant", language === "es"
+            ? "Como no habías indicado una especialización, generé el CV general. Puedes analizar una vacante para personalizarlo."
+            : "Since no specialization was identified, I generated the general resume. You can analyze a vacancy to personalize it.");
+        }
+      } catch {
+        setStatus(strings[language].errors.knowledge_unavailable, "error");
+      } finally {
+        resetCaptcha();
+        sending = false;
+        input.disabled = false;
+        sendButton.disabled = !input.value.trim();
+        input.value = "";
+      }
+      return;
+    }
+    if (isProfileRequest(normalized) && !isSpecificExperienceQuestion(normalized)) {
       try {
         const analysis = await analyzeVacancy(normalized);
         renderVacancyAnalysis(analysis);
@@ -848,6 +990,7 @@
   root.querySelector('[data-ai-action="reset"]').addEventListener("click", () => {
     if (sending) return;
     conversation = [];
+    resetRecruiterState();
     messagesContainer.replaceChildren();
     welcome.hidden = false;
     setStatus("");
@@ -896,6 +1039,17 @@
     input.value = language === "es" ? "Generar CV general" : "Generate general resume";
     input.dispatchEvent(new Event("input", { bubbles: true }));
   });
+
+  if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+    window.LauraAIDebug = Object.freeze({
+      normalizeRecruiterText,
+      detectedTechnologyAliases,
+      analyzeVacancy,
+      generatePersonalizedCv,
+      getRecruiterState: () => JSON.parse(JSON.stringify(recruiterState)),
+      resetRecruiterState
+    });
+  }
 
   updateLanguage();
   new MutationObserver(updateLanguage).observe(document.documentElement, {
